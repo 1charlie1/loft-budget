@@ -1,0 +1,1587 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loft · Home budget</title>
+<style>
+:root{--ink:#152f2b;--muted:#566c66;--green:#136752;--line:#dce5e0;--soft:#e7f3ec;--gold:#efb757;--bad:#a14423;--mid:#89bbae;--bg:#f5f8f6}
+*{box-sizing:border-box}
+body{background:var(--bg);margin:0;color:var(--ink);font:1rem/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 15px;font-size:.91rem;font-weight:600;line-height:1.45;border-radius:10px;transition:background .15s}
+button:hover{background:#edf4f0}button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #d78922;outline-offset:3px}
+.primary{background:var(--green);color:white;border-color:transparent}.primary:hover{background:#0d4d3e}
+.plain{background:transparent;border-color:transparent;padding:8px;color:var(--muted)}
+a,.link{color:var(--green);font-weight:600}.link{border:none;background:none;padding:5px 0;font-size:.9rem}
+.wrap{width:min(1160px,93vw);margin:auto}
+.flex,.row,.brand,.tools,.cap,.key,.loc,.group{display:flex;align-items:center;gap:9px}
+.row{justify-content:space-between}.row>span:first-child{min-width:0}.row>b{text-align:right}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap{min-height:70px}.brand{font-size:1.14rem;font-weight:680;letter-spacing:-.035em;gap:11px}
+.logo{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:white;background:var(--green)}
+.ic{width:19px;height:19px;flex-shrink:0;vertical-align:middle}.logo .ic{width:24px;height:24px}
+#saved{font-size:.82rem;color:var(--muted);margin-right:10px}#saved .ic{width:16px}
+main{padding:30px 0 44px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,4vw,2.55rem);line-height:1.16;letter-spacing:-.05em;font-weight:650}
+h2{font-size:1.27rem;font-weight:650;letter-spacing:-.035em;line-height:1.3}h3{font-size:1rem;font-weight:650}
+.loc{color:var(--muted);font-size:.9rem;gap:7px;margin-top:6px}.loc .ic{width:16px}.sep{margin:0 3px}
+.switch{background:#e7ede9;border-radius:11px;padding:4px;display:flex}.switch button{background:transparent;color:var(--muted);padding:7px 19px;border:0;border-radius:8px}
+.switch [aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 4px #113a2c20}
+.hero{margin:22px 0 20px;position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(105deg,#d9eee4,#e6f3e9 56%,#e3f2eb);display:flex;align-items:center;min-height:216px;padding:32px 3.1%;gap:4.4%;isolation:isolate}
+.scene{position:absolute;right:0;bottom:0;width:46%;height:100%;z-index:-1}
+.hero>div{position:relative}.hero .second{padding-left:4.5%;border-left:1px solid #aacbbd}
+.cap{font-size:.93rem;font-weight:600;color:#255649;letter-spacing:-.012em;gap:7px}
+.big{font-size:clamp(2.6rem,4.8vw,3.75rem);letter-spacing:-.06em;line-height:1.22;font-weight:650;color:#0e4f3e;margin:5px 0 4px}
+.big small,.num small{font-size:1rem;font-weight:500;letter-spacing:0;margin-left:6px;color:#42675b}
+.second .big{font-size:clamp(2.1rem,3.5vw,2.75rem);margin:14px 0 13px}.sub{font-size:.95rem;color:#355c51}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:20px;align-items:stretch}
+section,details.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px 26px;min-width:0;box-shadow:0 2px 5px #183d3003}
+.all{grid-column:1/-1}.tag{font-size:.87rem;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--soft);color:var(--green);white-space:nowrap}.warm{background:#fff1da;color:#865212}
+.keys{display:flex;gap:18px;flex-wrap:wrap;margin:17px 0 21px}.key{font-size:.86rem;color:var(--muted);gap:7px}
+.dot{display:inline-block;width:11px;height:11px;background:var(--green);border-radius:3px;flex-shrink:0}
+.bar{display:flex;overflow:hidden;border-radius:6px;height:23px;margin-top:7px}.bar i{background:var(--green);transition:width .2s}
+.bar i:nth-child(2),.key:nth-child(2) .dot{background:var(--gold)}.bar i:nth-child(3),.key:nth-child(3) .dot{background:var(--mid)}
+.chart{margin-bottom:18px}.chart b{font-size:1.14rem;letter-spacing:-.02em}.chart .row{font-size:.96rem;font-weight:500}
+.note{color:var(--muted);font-size:.90625rem;line-height:1.52}.fine{font-size:.83rem;color:var(--muted);line-height:1.5}
+.insight{border-top:1px solid var(--line);padding-top:15px;margin-top:21px}
+.insight p{margin-bottom:8px}
+summary{cursor:pointer;font-weight:600;list-style:none;color:var(--green);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.92rem}
+summary::-webkit-details-marker{display:none}summary:after{content:"";width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg);margin:0 5px 3px;flex-shrink:0}
+details[open]>summary:after{transform:rotate(225deg);margin:4px 5px 0}details[open] summary{margin-bottom:12px}
+.head{display:flex;align-items:center;gap:10px}.head .ic{width:22px;height:22px;color:var(--green)}
+.num{font-size:1.85rem;letter-spacing:-.04em;font-weight:650;line-height:1.25;color:var(--green)}
+.alloc{margin:18px 0 0}.alloc .row{margin-top:13px;font-size:.96rem}.alloc b{font-weight:630}
+.range{width:100%;height:6px;appearance:none;display:block;margin:18px 0 10px;border-radius:20px;cursor:pointer;background:linear-gradient(to right,var(--green) var(--pct),#dde8e2 var(--pct))}
+.range::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border:3px solid white;box-shadow:0 0 0 1px var(--green),0 2px 6px #0002;background:var(--green);border-radius:100%}
+.range::-moz-range-thumb{width:15px;height:15px;border:3px solid white;background:var(--green);border-radius:100%}
+.limits{font-size:.81rem;color:var(--muted)}.total{margin-top:17px;padding:14px 16px;background:#eff6f1;border-radius:12px}.total b{color:var(--green);font-size:1.24rem;letter-spacing:-.03em}
+.panel{padding:16px 19px;background:var(--bg);border-radius:12px}.panel p{margin-top:7px}
+.mt{margin-top:16px}.space{margin-top:9px}.positive{color:var(--green)}.negative{color:var(--bad)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:.89rem;color:#3b534b;font-weight:550;min-width:0}
+.money{display:flex;align-items:center;padding:0 11px;gap:6px;border:1px solid #c9d8d1;border-radius:9px;background:white;color:var(--muted);font-size:.98rem}
+.money:focus-within{box-shadow:0 0 0 2px #a2cbbd;border-color:var(--green)}.money input{color:var(--ink);background:none;border:none;outline:none;font-weight:600;padding:10px 0;width:100%;min-width:0;appearance:textfield}
+.money input::-webkit-inner-spin-button{appearance:none}
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+.stat{border-bottom:1px solid var(--line);padding:8px 0;font-size:.945rem}.stat:first-child{padding-top:0}.stat:last-child{border:0;padding-bottom:0}.stat b{font-weight:620}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:.92rem}
+td,th{padding:11px 7px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:2px}th{font-size:.84rem;color:var(--muted);font-weight:500}tr:last-child td{border:0}
+tr.highlight{background:#eaf5ed;color:#0d5c47;font-weight:650}.highlight td:first-child{padding-left:9px}
+.table{overflow-x:auto;margin-top:12px}.table td{white-space:nowrap}.compact td,.compact th{padding:7px 3px;font-size:.87rem}
+.track{background:#edf1ee;border-radius:7px;overflow:hidden;height:14px;margin:8px 0 13px}.track i{display:block;height:100%;background:var(--mid)}.track.loft i{background:var(--green)}
+details.card summary{font-size:1rem;color:var(--ink)}details.card p{margin-top:10px}
+footer{margin:20px 0 0;text-align:center}
+dialog{border:0;padding:0;border-radius:19px;width:min(550px,96vw);max-height:94dvh;color:inherit;margin:auto;box-shadow:0 20px 80px #102c2533}
+dialog::backdrop{background:#0b281f70}body:has(dialog[open]){overflow:hidden}
+dialog form{display:flex;flex-direction:column;max-height:94dvh}
+.dialoghead,.actions{padding:17px 24px;border-bottom:1px solid var(--line)}.actions{border-bottom:0;border-top:1px solid var(--line)}
+.scroller{overflow:auto;padding:8px 24px 20px}.scroller h3{margin:16px 0 11px}.scroller p{margin:10px 0}.scroller .fields{gap:11px 16px}
+@media(max-width:1000px){.scene{width:41%}.hero{gap:3%}.hero .second{padding-left:3%}.grid{gap:15px}section,details.card{padding:20px}.keys{gap:11px}.cap{font-size:.89rem}}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.scene{width:37%;right:-3%}.big{font-size:2.35rem}.second .big{font-size:2rem}.big small{font-size:.9rem}.hero{min-height:185px}.tools{gap:3px}#saved{display:none}.comp{gap:17px}}
+@media(max-width:720px){.wrap{width:92vw}header .wrap{min-height:60px}.hero{padding:21px;gap:0;min-height:240px;flex-direction:column;align-items:stretch}.hero .second{padding:0;margin-top:17px;border:none}.second .big{margin:2px 0;font-size:1.7rem}.big{font-size:2.3rem;margin:2px 0}.scene{width:64%;right:-9%;height:81%}.sub{font-size:.87rem}.comp{grid-template-columns:1fr}.tools button{padding:8px 10px}.txt{display:none}.brand{font-size:1.02rem}.switch button{padding:6px 11px;font-size:.84rem}.loc{font-size:.81rem}.title{align-items:flex-start;flex-wrap:wrap}.title h1{font-size:1.84rem}.title .switch{margin-top:0}main{padding-top:22px}.hero{margin:15px 0}h2{font-size:1.14rem}.table table{font-size:.85rem}th,td{padding:9px 5px}.fields{gap:10px}.tag{font-size:.8rem}.head{gap:6px}.head .ic{width:19px}.tools .primary{font-size:.85rem}}
+@media(max-width:490px){.scene{width:69%;height:68%;right:-12%;mask-image:linear-gradient(90deg,transparent 5%,black 45%)}.title{display:block;position:relative}.title .switch{position:absolute;right:0;top:0}.title h1{font-size:1.68rem}.switch button{padding:6px 9px}.loc{margin-top:10px}section,details.card{padding:17px}.keys{column-gap:12px;row-gap:4px}.key{font-size:.8rem}.row{gap:6px}.panel{padding:14px}.hero{padding:18px}.cap{font-size:.85rem}.tag{padding:4px 6px}.heading{flex-wrap:wrap}.scroller,.dialoghead,.actions{padding-left:16px;padding-right:16px}.field{font-size:.84rem}.alloc .row,.stat{font-size:.9rem}.compact td:first-child{white-space:normal}.total{padding:13px}.brand{gap:7px}.tools .plain{padding:7px}}
+@media(max-width:370px){.title .switch{position:static;width:fit-content;margin-top:12px}.brand{font-size:.93rem}.logo{width:30px;height:30px}.scene{opacity:.6}.tools{gap:0}.tools .primary .ic{display:none}}
+@media print{header,.switch,button,.range,.limits,dialog,footer{display:none!important}*{print-color-adjust:exact}.wrap{width:100%}main{padding:0}section,.hero,details{break-inside:avoid}.hero{min-height:160px}.grid{display:block}.grid>*{margin-bottom:12px}section{padding:16px}.table{overflow:visible}.comp{grid-template-columns:1fr 1fr}body{background:white;font-size:90%}}
+
+[hidden]{display:none!important}
+.hero{min-height:180px;margin:19px 0;padding:22px 3%;gap:3%}
+.hero .second{padding-left:3%}
+.big{font-size:clamp(2.15rem,4.1vw,3.2rem)}
+.second .big{font-size:clamp(1.9rem,3.4vw,2.65rem);margin:9px 0}
+.hero .negative{color:var(--bad)}
+select{font:inherit;font-size:.89rem;border:1px solid #c9d8d1;border-radius:8px;padding:9px 7px;background:white;color:var(--ink);max-width:100%;cursor:pointer}
+select:focus-visible{outline:2px solid var(--green)}
+section{padding:22px 24px}
+.row.heading{flex-wrap:wrap}
+.mini button{font-size:.84rem;padding:5px 11px}
+.comp{gap:22px}
+.fields{gap:12px 16px}
+.field input{padding:8px 0}
+input:invalid,.money:has(:invalid){background:#fff3ea;color:var(--bad)}
+output{display:block}
+#overview th,#overview td{padding:7px 4px}
+tbody tr.result, tfoot tr{color:var(--green);font-weight:650}
+.result td{background:#edf6f0;padding-top:10px!important;padding-bottom:10px!important}
+td:first-child{padding-left:5px!important}
+.money{padding:0 9px}
+.fine{font-size:.85rem}
+.note b{color:var(--ink)}
+.selectrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.selectrow label{font-weight:600;font-size:.91rem}
+select option{color:var(--ink)}
+.person{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.person div{background:var(--bg);padding:12px 14px;border-radius:10px}
+.person strong{display:block;font-size:1.25rem;letter-spacing:-.03em}
+.usage{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));align-items:center;gap:9px;margin:14px 0}
+.usage>span{font-size:.87rem}.usage>button{padding:7px 1px;font-size:.86rem}
+.usage>button[aria-pressed=true]{background:var(--green);color:#fff}
+.usage .money{padding:0 6px;gap:2px;font-size:.91rem}.usage .money input{padding:8px 0}.usage b{font-size:.92rem;text-align:center}
+.usage .sel{color:var(--green);background:#e3f2e8;border-radius:6px}
+.bar{height:20px}.chart{margin-bottom:12px}.keys{margin:14px 0}
+#allocation{display:grid;grid-template-columns:1.05fr 1.4fr 1.4fr .8fr;gap:0 20px;align-items:stretch}
+#allocation>div{border-bottom:1px solid var(--line);padding:12px 0;align-content:center;min-width:0}
+#allocation>div:nth-child(4n){text-align:right;font-weight:600}
+#allocation .col{padding:9px 0;font-size:.88rem;color:var(--muted)}
+#allocation .last{border-bottom:0;color:var(--green);font-weight:650}
+#allocation input{padding:7px 0}
+.bucket{display:flex;align-items:center;gap:8px;font-weight:600}
+.amount{display:flex;gap:6px;align-items:stretch}
+.amount select{font-size:.86rem;max-width:102px;padding:7px 2px}
+.amount .money{flex:1;min-width:0}
+.conversion{font-size:.83rem;color:var(--muted);margin-top:4px}
+#allocMessage{margin-top:10px}
+#allocMessage.negative,#rangeNotice:not(:empty){background:#fff0e6;color:var(--bad);padding:10px 14px;border-radius:9px}
+#footerBar{border-top:1px solid #d4e0da;position:sticky;bottom:0;background:#fff;box-shadow:0 -4px 24px #102c250a;z-index:2}
+#footerBar .wrap{padding:12px 0;display:flex;align-items:center;gap:18px;justify-content:space-between}
+#footerBar b{margin-left:4px;font-size:1.05rem}
+#footerBar .note{color:var(--ink)}
+#footerBar .good{color:var(--green)}
+#footerBar .bad{color:var(--bad)}
+#footerBar .tag{white-space:normal}
+dialog{padding:22px;overflow:auto}
+dialog input[type=text]{border:1px solid #c9d8d1;border-radius:8px;padding:10px;font-size:1rem}
+dialog h3{margin-top:18px}
+dialog .shelf{display:grid;gap:8px;margin:8px 0}
+.shelf button{justify-content:space-between;text-align:left;overflow-wrap:anywhere}
+.shelf button small{font-weight:400;color:var(--muted);flex-shrink:0}
+#msg{overflow-wrap:anywhere}
+dialog .tools{flex-wrap:wrap}
+#presets .primary{flex-shrink:0}
+#msg:not(:empty){background:var(--soft);padding:10px;border-radius:8px;margin:12px 0}
+#msg.negative{background:#fff0e6}
+.inline{display:flex;gap:8px;align-items:center}
+.title .switch{position:static}
+@media(max-width:1000px){section{padding:17px}.grid{grid-template-columns:1fr 1fr}.usage{gap:6px}#allocation{gap:0 10px}.tools{gap:5px}#saved{display:none}}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.comp{grid-template-columns:1fr}.hero{gap:2.2%}.hero .sub{font-size:.86rem}.scene{width:35%}.second .big{font-size:1.9rem}#footerBar .wrap{gap:8px}#footerBar b{display:block;margin:0}}
+@media(max-width:720px){.grid{gap:13px}.title{display:flex;align-items:center}.title .switch{margin:0}.scene{width:65%}.hero{gap:0;min-height:224px}.hero .second{padding:0}.second .big{margin:1px 0}.tools .plain{padding:7px}.tools button{font-size:.85rem}.brand{font-size:.97rem}
+#allocation{grid-template-columns:1fr 1fr;gap:0 12px}
+#allocation>div{border:none;padding:5px 0}
+#allocation .col{display:none}
+#allocation>div:nth-child(4n+1){grid-column:1;grid-row:var(--linepos);padding-top:15px;border-top:1px solid var(--line);margin-top:8px}
+#allocation>div:nth-child(4n){grid-column:2;grid-row:var(--linepos);padding-top:15px;border-top:1px solid var(--line);margin-top:8px}
+#allocation>div:nth-child(4n+2){grid-column:1;grid-row:var(--entrypos)}
+#allocation>div:nth-child(4n+3){grid-column:2;grid-row:var(--entrypos)}
+#allocation .amount{flex-wrap:wrap}#allocation .money{min-width:78px}
+.amount select{flex-grow:1;max-width:none;width:auto}
+#footerBar .tag{display:none}#footerBar .note{font-size:.8rem}#footerBar b{font-size:.97rem}.mobile{display:block!important;color:var(--muted);font-size:.83rem;margin:2px 0 4px}
+#overview{font-size:.83rem}#overview th{font-size:.8rem}.cap{font-size:.86rem}}
+@media(max-width:480px){.brand{font-size:0;gap:0}.tools .primary{font-size:.84rem}.scene{width:66%;height:77%}.title .switch button{padding:6px 9px}.title h1{font-size:1.62rem}.loc{font-size:.76rem;gap:4px}.title .switch{margin:0}.row.heading{gap:9px}.usage .money{padding:0 4px}.usage{gap:5px;grid-template-columns:1.2fr repeat(3,minmax(0,1fr))}.usage>span{font-size:.81rem}.usage .money input{font-size:.85rem}#allocation .amount{display:grid;grid-template-columns:1fr}#allocation select{width:100%}.hero .sub{max-width:205px}.hero .big{font-size:2rem}.hero .second .big{font-size:1.65rem}.hero{padding:15px}.fine{font-size:.81rem}.shelf button{flex-wrap:wrap}.switch.mini button{padding:5px 9px}}
+@media(max-width:390px){.title{display:block}.title .switch{margin-top:10px}.tools button{font-size:.81rem;padding:7px 8px}}
+@media print{#footerBar,dialog,.tools,.link{display:none!important}.grid{display:block}.usage>button{display:block}.hero{padding:15px}.scene{width:36%}section{break-inside:avoid}.money input{padding:3px 0}.note,.fine{font-size:.8rem}}
+.splitLabels{margin-top:12px;font-size:.91rem}
+.splitLabels>div{flex:1;color:var(--muted)}
+.splitLabels>div:last-child{text-align:right}
+.splitLabels b{color:var(--green);font-weight:650}
+.splitLabels output{color:var(--ink);font-weight:630;font-size:1rem}
+#equalize{padding:4px 10px;font-size:.83rem;color:var(--green)}
+.rail{position:relative;margin:4px 0}
+.rail:before{content:"";position:absolute;left:50%;top:3px;bottom:3px;border-left:1px solid #5b8d7f;pointer-events:none}
+#ratio{--pct:50%;padding:0;position:relative;margin:0;height:30px;background:linear-gradient(90deg,var(--green) 0 var(--pct),#a2c8bd var(--pct) 100%) center/100% 8px no-repeat;touch-action:pan-y}
+#ratio::-webkit-slider-thumb{width:21px;height:21px;cursor:grab}
+#ratio:active::-webkit-slider-thumb{cursor:grabbing}
+#customBox{margin:3px 0 8px}
+#customBox .field{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+#customBox .money{width:100px}
+#customBox input{padding:5px 0}
+@media print{.rail,#customBox{display:none!important}}
+
+.basis{flex-shrink:0}.basis button{padding:5px 11px}
+.hero .basis{margin-top:8px;width:fit-content;background:#cce4d8}
+.hero .basis button{font-size:.81rem;padding:3px 11px}
+.expenseViews{display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;align-items:center;margin:16px 0}
+.expenseViews .switch button{padding:6px 10px}
+#bars .bar{height:26px;background:#eff3f1;gap:0;overflow:visible}
+.segment{height:100%;padding:0;border:0;min-width:0;border-radius:0;position:relative;cursor:help;flex-shrink:0}
+.segment:first-child{border-radius:6px 0 0 6px}.segment:last-child{border-radius:0 6px 6px 0}
+.segment:hover,.segment:focus-visible{outline:2px solid var(--ink);outline-offset:1px;z-index:2;filter:brightness(1.09)}
+#hoverValue{position:fixed;z-index:10;pointer-events:none;max-width:90vw;background:#102e27;color:#fff;box-shadow:0 3px 12px #0b2e2430;border-radius:8px;font-size:.92rem;padding:8px 13px}
+.breakdown .dot{margin-right:7px}.breakdown td:first-child{white-space:normal}
+.breakdown tr:hover{background:#eef6f2}
+.checkline{color:var(--ink);font-size:.93rem;font-weight:500;display:flex;align-items:center;gap:9px;margin:14px 0 7px;cursor:pointer}
+.checkline input{margin:0;width:18px;height:18px;accent-color:var(--green);flex-shrink:0}
+.jump{display:inline-block;font-size:.9rem;margin-top:6px}
+.powerCards,.energyFields,.zoneGrid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.energyFields{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.powerCards>div{background:#f1f5f3;font-size:.86rem;border-radius:10px;padding:12px;color:var(--muted)}
+.powerCards>div:nth-child(2){background:#dff1e6;color:#15543f}
+.powerCards strong{display:block;font-size:1.4rem;color:var(--green)}
+#energyRows{margin-top:16px}.zoneGrid{align-items:center;margin:14px 0;grid-template-columns:1.1fr 1fr 1fr 1fr;font-size:.86rem}
+.zoneGrid .money{padding:0 6px} #electric{scroll-margin-top:18px}
+#electric p+p{margin-top:10px}
+#electric .panel .switch{flex-wrap:wrap;width:fit-content}
+#electric .panel button{flex-grow:1}
+#electric h3{color:var(--green)}
+#usage input:disabled{color:#40594f;opacity:1}#usage .money:has(:disabled){background:#e9f0eb}
+#usage .money input{min-width:0}
+#overview td:first-child{white-space:normal}
+@media(max-width:960px){.energyFields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.expenseViews .switch button{padding:5px 8px}.expenseViews{gap:5px}.powerCards>div{padding:9px 6px;font-size:.79rem}.zoneGrid{gap:6px}.breakdown td,.breakdown th{font-size:.81rem}.hero .basis button{padding:3px 9px}.hero .second{margin-top:12px}.powerCards{gap:6px}#electric .stat{font-size:.84rem}.zoneGrid .money{padding:0 4px}.breakdown .dot{width:8px;height:8px;margin-right:4px}.powerCards strong{font-size:1.21rem}}
+@media(max-width:420px){.expenseViews .mini button{font-size:.78rem;padding:5px 6px}.expenseViews .mini{padding:3px}.zoneGrid{font-size:.78rem}.zoneGrid .money input{font-size:.86rem}}
+@media print{.segment{display:block!important}#hoverValue,.jump{display:none!important}}
+
+.heatIntro,.heatLayout{display:flex;gap:20px;justify-content:space-between;align-items:center;margin:13px 0}
+.heatLayout{display:grid;grid-template-columns:1fr 1.16fr;align-items:start;gap:36px;margin:24px 0}
+.heatLayout>div{min-width:0}
+#electric .powerCards{gap:14px}
+#electric .powerCards>div{padding:16px 18px;border:1px solid transparent;position:relative;color:#324d45;background:#f3f6f4}
+#electric .powerCards>div:first-child{background:#eaf1f9;color:#34566d}
+#electric .powerCards>div:last-child{background:#e6f3eb;color:#19533e}
+#electric .powerCards strong{font-size:clamp(1.55rem,3vw,2.05rem);font-weight:650;letter-spacing:-.04em;margin:3px 0;color:inherit}
+#electric .powerCards strong small{font-size:.9rem;margin-left:3px;font-weight:500;letter-spacing:0}
+#electric .powerCards>div.applied{border-color:currentColor}
+.heatApply{background:#f1f6f3;border-radius:12px;padding:16px 19px}
+#heatSource{flex-wrap:wrap}
+.tempField{padding:14px 0 5px}
+.tempField .row{font-weight:600;font-size:.94rem;flex-wrap:wrap}
+.tempField output{font-size:1.13rem;color:var(--green);white-space:nowrap}.tempField output span{color:var(--muted);font-size:.87rem;font-weight:500}
+.tempField input{width:100%;margin:3px 0;display:block;accent-color:var(--green);min-height:24px;cursor:pointer}
+.tempCompare{margin-top:9px;background:#e8f4ed;border-radius:10px;padding:12px 15px;color:#185943;font-size:.91rem}
+#scheduleTimes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:14px}
+#scheduleTimes input,#scheduleTimes select{font:inherit;font-size:.92rem;border:1px solid #c9d8d1;border-radius:9px;padding:7px 6px;color:var(--ink);width:100%;min-width:0;background:white;min-height:40px}
+.heatKey{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0 9px;font-size:.84rem;color:var(--muted)}
+.heatKey span{display:flex;align-items:center;gap:5px}
+.heatLine{display:grid;grid-template-columns:86px 1fr;align-items:center;font-size:.86rem;gap:10px;margin:7px 0}
+.heatTrack{display:flex;overflow:hidden;border-radius:5px;height:21px}
+.heatTrack span{display:block;cursor:help}
+.clockTicks{display:flex;justify-content:space-between;font-size:.77rem;color:var(--muted)}
+#seasonRows .winterRow td:first-child{color:#215a82;font-weight:650}
+.costTick{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.costTick i{height:8px;display:inline-block;border-radius:3px;background:#74aa94}
+.winterRow .costTick i{background:#638eac}
+.costTick b{min-width:58px}
+#heatPlan{margin-bottom:12px}
+#electric .energyFields{margin-top:14px}
+@media(max-width:960px){.heatLayout{grid-template-columns:1fr;gap:16px}#electric .powerCards>div{padding:12px}.heatIntro{align-items:flex-start}.heatIntro .switch{flex-shrink:0}}
+@media(max-width:600px){#electric .powerCards{gap:6px}#electric .powerCards>div{padding:9px 6px}#electric .powerCards strong{font-size:1.29rem}#electric .powerCards strong small{font-size:.74rem}.powerCards .fine{font-size:.74rem}.heatApply{padding:12px}#scheduleTimes{grid-template-columns:1fr 1fr}#heatSource button{flex:1 1 45%}.heatLine{grid-template-columns:72px 1fr;gap:5px}.heatIntro{flex-wrap:wrap;gap:8px}.tempField .row{font-size:.9rem}.heatLayout{margin:18px 0}.heatKey{gap:9px}.heatKey span{font-size:.8rem}}
+@media print{#electric{break-inside:auto}#tempFields input{display:none}.heatLayout{display:grid;grid-template-columns:1fr 1fr}.heatApply,.powerCards,.heatLayout{break-inside:avoid}}
+
+.plotGroup{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.plotCard,.readCard{min-width:0;border:1px solid var(--line);border-radius:13px;padding:14px 15px 5px}
+.readCard{border:0;background:#f4f8f5;display:flex;align-items:center;padding:10px 12px}
+.readCard .table{margin:0;width:100%}.readCard td,.readCard th{font-size:.84rem;padding:9px 2px}.readCard td:last-child{font-weight:620}
+.readCard .dot{margin-right:7px;width:9px;height:9px}
+.plot{cursor:crosshair;touch-action:pan-y;position:relative;min-height:235px}
+.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.plotKey{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;margin:15px 0}
+.plotKey button{padding:6px 9px;font-size:.85rem;background:#fff;border:1px solid var(--line);font-weight:550}
+.plotKey button:hover{background:var(--bg)}
+.plotKey button[aria-pressed=false]{text-decoration:line-through;color:#62736c;background:#f2f4f3}
+.plotKey button[aria-pressed=false] .dot{background:#acbbb5!important}
+.probe{display:flex;align-items:center;gap:16px;background:var(--soft);border-radius:9px;padding:11px 15px}
+.probe label{min-width:80px;font-weight:650;color:var(--green)}
+.probe input{flex:1;min-width:0;accent-color:var(--green);cursor:pointer}
+.plotBubble{display:none;position:absolute;pointer-events:none;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 3px 14px #122d2422;border-radius:9px;padding:8px 10px;width:min(228px,90%);font-size:.8rem;z-index:3}
+.plotBubble .row{margin-top:2px}.plotBubble .dot{margin-right:6px;width:9px;height:9px}.plotBubble.on{display:block}
+.plotCard .row>span{font-weight:550}.plotCard h3{font-weight:650}
+
+@media(max-width:990px){.plotGroup{grid-template-columns:1fr}.readCard{padding:8px}.readCard td,.readCard th{padding:6px 3px}.plotCard{padding:12px 11px 3px}.plot{min-height:0}}
+@media(max-width:580px){.probe{gap:6px;padding:8px}.probe label{min-width:0;font-size:.89rem}.probe .fine{font-size:.78rem}.plotKey button{padding:5px 7px;font-size:.8rem}.readCard td:first-child{white-space:normal}.readCard td,.readCard th{font-size:.79rem}.plotKey{gap:6px}}
+@media print{#projections{break-before:page;break-inside:auto}.plotGroup{grid-template-columns:1fr 1fr}.plotCard,.readCard{break-inside:avoid}.plotKey button{display:inline-flex!important}.probe input,.plotBubble{display:none!important}}
+.moveOpts{margin:12px 0 6px;padding:10px 14px;background:var(--bg);border-radius:10px}.moveOpts .checkline,.heading .checkline{margin:0}.moveOpts .checkline{font-weight:600}
+#goalCard{scroll-margin-top:16px}
+#footerBar .goalLink{border-left:1px solid var(--line);padding-left:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+#footerBar .goalLink:hover{text-decoration:underline}
+#footerBar .wrap{gap:12px}
+@media(max-width:1130px){#footerBar b{display:block;margin:0}#footerBar .wrap{gap:7px}}
+@media(max-width:830px){#footerBar .tag{display:none}}
+@media(max-width:580px){#footerBar .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:8px 0}#footerBar .goalLink{grid-column:1/3;border:0;padding-left:0}#footerBar .goalLink b{display:inline;margin-left:4px}#footerBar #top{padding:2px 6px;justify-self:end}#footerBar .note b{font-size:.87rem}}
+.readCard{flex-direction:column;justify-content:center;align-items:stretch;gap:9px}.readCard .switch{align-self:flex-start}.readCard .table{overflow-x:auto}.readCard td:first-child{white-space:normal;min-width:94px}.readCard td:not(:first-child){white-space:nowrap}
+.planBox{background:var(--bg);border-radius:15px;padding:20px;min-width:0;border:1px solid var(--line)}
+.planBox .row.heading{margin-bottom:14px}.planBox h3{font-size:1.24rem}.planBox h4{font-size:.94rem;margin:18px 0 9px;padding-top:13px;border-top:1px solid var(--line)}
+.planBox select,.planBox input[type=month]{width:100%;padding:9px;background:white;border:1px solid #c9d8d1;border-radius:8px;font:inherit;color:var(--ink)}
+.planBox .track{height:9px;background:#dfe8e4}.planBox .track i{background:#c4700a}
+.planBox .field[hidden]{display:none}
+#savingsPlan{scroll-margin-top:16px}#yearFlows td:last-child{color:var(--green)}
+#allocation .leftover{color:var(--green);font-weight:650;background:var(--soft);padding:10px 8px;border-radius:8px}
+#allocation .conversion{font-size:.81rem}
+#allocation .retStart{display:block;width:100%;max-width:100%;font-size:.83rem;padding:6px 8px;margin-top:6px}
+#allocation .dateRow[hidden]{display:none}
+#allocation .dateRow input{max-width:100%;width:100%;padding:5px}
+.fhEdit{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}.fhEdit .money{min-width:78px;flex:1}
+.fhEdit button{font-size:.83rem;border:1px solid #bad4c8;padding:6px 10px;border-radius:8px;background:white;color:var(--green)}
+.fhEdit button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.fhEdit button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.fhBlock{display:block;font-size:.83rem;color:var(--muted);margin-bottom:4px}
+.fhEdit input{padding:7px 0;width:100%;min-width:0}
+.fhHint{font-size:.82rem;line-height:1.42;color:var(--muted);margin-top:5px}
+.fhHint.negative{color:var(--bad)}
+@media(max-width:720px){.planBox{padding:14px}#allocation .leftover{font-size:.87rem}#allocation .retStart{padding:6px 2px}}
+.startPlan{background:var(--bg);padding:15px 18px;border:1px solid var(--line);border-radius:14px;margin:15px 0 20px}
+.startPlan h3{font-size:1rem}.startPlan .comp{margin:12px 0 0}.startPlan .fields{margin-top:7px;gap:10px}
+.startPlan .field{min-width:0}.startPlan .money{min-width:0}
+.startPlan .personName{font-weight:640;color:var(--green)}
+.capDate{display:block;color:var(--green);font-size:.83rem;font-weight:600;margin-top:5px}
+.maxTitle{display:block;font-weight:650;color:var(--green);font-size:1rem}.maxAmt{font-size:.91rem;color:var(--ink)}
+#allocation .idleEF .amount{opacity:.72}.planBox .fields{margin-top:12px}
+#drawRules:empty{display:none}.capNote{color:var(--muted);font-weight:400;font-size:.79rem;display:block;margin-top:4px}
+@media(max-width:510px){.startPlan{padding:12px}.startPlan .money{padding:0 6px}.startPlan .field{font-size:.82rem}.capDate{font-size:.79rem}}
+.yearNav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 8px;padding:12px 14px;background:var(--bg);border-radius:12px}
+.yearNav select,.yearNav button,.annualBox select{padding:8px 12px;background:white;border:1px solid var(--line);border-radius:9px;font:inherit;color:inherit;font-weight:600}
+.yearNav button:disabled{opacity:.4;cursor:default}.yearNav button:hover:not(:disabled){border-color:#12664f}
+.yearNav .fine{flex:1;min-width:130px}.annualBox .fields{margin-top:10px}.annualBox select{width:100%;margin-top:5px}
+.annualBox .money{background:white}.annualBox .fine{margin:8px 0 0}.annualBox p{line-height:1.5}
+.annualBox table.compact{min-width:0;width:100%;font-variant-numeric:tabular-nums;margin-top:8px}.annualBox table.compact td,.annualBox table.compact th{padding:7px 4px;font-size:.84rem}
+.annualBox .spread{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+#savingsPlan [hidden]{display:none!important}
+#allocation .conversion{white-space:pre-line;line-height:1.5}
+#savingsPlan .annualTotal{font-weight:600;color:#12664f;margin-top:10px;font-size:.91rem}
+#costForm{max-height:none}#editCost .money input[type=text]{border:none;padding:10px 0}.dashboardTools{margin-bottom:16px;gap:10px;flex-wrap:wrap}.dashboardTools .tools{flex-wrap:wrap}.incomeSummary{background:#eff6f3;border-radius:12px;padding:14px 16px;margin-top:14px}.incomeSummary .big{font-size:1.6rem;margin:3px 0}.incomeSummary .second{border:0;padding:0;position:relative}.incomeSummary .switch{position:absolute;right:0;top:0}.incomeSummary .cap{font-size:.82rem}
+.changeCost{background:none;color:#115a48;text-decoration:underline dotted #80a99c;text-underline-offset:4px;border:0;padding:4px 0;font:inherit;white-space:nowrap}.changeCost:hover,.changeCost:focus-visible{background:#d8eee4}
+#editCost{padding:24px;width:min(540px,94vw);overflow:auto;max-height:88vh}#editFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.liveKey{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:3px 14px;padding:10px 0;margin-top:6px;font-variant-numeric:tabular-nums}
+.liveKey button.row{background:none;font:inherit;font-size:.81rem;border:0;justify-content:space-between;text-align:left;color:var(--ink);padding:5px 0;gap:4px}.liveKey button:hover{background:var(--bg)}.liveKey .dot{margin-right:5px}.monthTag{grid-column:1/-1;color:var(--muted);font-size:.8rem;font-weight:600}
+#planGap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0;gap:7px}#planGap b{display:block;font-size:1.12rem}#planGap .negative,.negative,#footerBar .bad{color:#b02b31!important;font-weight:650}
+#pensionSettings [hidden]{display:none!important}.fields .field{min-width:0}.money input[type=text]{font:inherit;font-weight:600;color:var(--ink)}
+@media(max-width:540px){#planGap b{font-size:.87rem;overflow-wrap:anywhere}.incomeSummary .switch{position:static;margin-top:9px;width:fit-content}.dashboardTools .tools{gap:5px}#editFields{grid-template-columns:1fr}.liveKey{grid-template-columns:1fr}}
+@media print{.dashboardTools{display:none}}
+</style></head><body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="ihome" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3Z M8 16v-2m4 2v-5m4 5V9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="ipin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iedit" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M9 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4M15 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iprint" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="icheck" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1 0-10 6 6 0 0 1 11.6 1.1A4.5 4.5 0 0 1 18 18M8 15l3 3 5-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="ipeople" viewBox="0 0 24 24"><path d="M15 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4a3.5 3.5 0 0 1 0 6.5M17 13a5 5 0 0 1 5 5v2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iwallet" viewBox="0 0 24 24"><path d="M20 8H5a2 2 0 1 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8M21 12h-5v4h5Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="itarget" viewBox="0 0 24 24"><path d="M20.5 10a9 9 0 1 1-6.5-6.5M16 12a4 4 0 1 1-4-4M12 12l6-6m-1 1V4l3-3v3h3l-3 3z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="icalc" viewBox="0 0 24 24"><path d="M5 2h14v20H5ZM8 6h8v3H8ZM9 13h.1m3 0h.1m3 0h.1M9 17h.1m3 0h.1m3 0h.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iclose" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="ichart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-3m6 3V9m6 7V4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iperson" viewBox="0 0 24 24"><path d="M20 21a8 7 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="ireset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol></svg>
+
+<main class="wrap">
+<div class="row heading dashboardTools"><div class="tools"><span class="flex" id="saved"><svg class="ic" aria-hidden="true"><use href="#icheck"/></svg> Saved on this device</span><button class="plain" id="print" aria-label="Print budget" title="Print budget"><svg class="ic" aria-hidden="true"><use href="#iprint"/></svg><span class="txt">Print</span></button><button id="load">Presets</button><button class="primary" id="save"><svg class="ic" aria-hidden="true"><use href="#iedit"/></svg> Save preset</button></div>
+<div class="switch" role="group" aria-label="Budget period"><button id="month" aria-pressed="true">Monthly</button><button id="year" aria-pressed="false">Yearly</button></div></div>
+
+
+<p class="fine" style="margin:8px 0 16px">Vancouver loft budget · Example amounts are editable. Changes are saved in this browser only.</p><div class="grid">
+<section>
+<div class="row heading"><h2 class="head"><svg class="ic" aria-hidden="true"><use href="#ipeople"/></svg> Income</h2><div class="switch mini" role="group" aria-label="Income display"><button id="gross">Gross</button><button id="net">Net</button></div></div>
+<div id="income" class="fields mt"></div>
+<p class="fine space" id="example"></p>
+<div class="person mt" id="payPair"></div><div class="incomeSummary"><div class="second"><div class="cap"><svg class="ic" aria-hidden="true"><use href="#ipeople"/></svg> <span id="payLabel">Household take-home</span></div><div class="big" id="combined"></div><div class="sub" id="altPay"></div><div class="switch mini basis" role="group" aria-label="Household pay"><button id="summaryG">Gross</button><button id="summaryN">Net</button></div></div></div>
+<details class="mt" id="taxDetails"><summary>Taxes and payroll deductions</summary>
+<div class="table"><table class="compact"><thead><tr><th id="taxPeriod"></th><th>Person A</th><th>Person B</th><th>Total</th></tr></thead><tbody id="taxRows"></tbody></table></div>
+<p class="fine space">Each salary is taxed separately. Changing the display leaves the budget based on take-home pay. FHSA deductions are shown separately below.</p>
+</details>
+<div class="insight"><div class="selectrow"><label for="split">Split shared costs</label><select id="split" data-key="split"><option value="half">50 / 50</option><option value="net">By take-home pay</option><option value="custom">Custom split</option></select></div>
+<div class="row splitLabels"><div>Person A <b id="yourPct"></b><output id="yourCost"></output></div>
+<button id="equalize" type="button" aria-label="Reset shared costs to 50/50">50 / 50</button>
+<div>Person B <b id="theirPct"></b><output id="theirCost"></output></div></div>
+<div class="rail"><input id="ratio" class="range" type="range" min="0" max="100" step="1" value="50" aria-label="Person A’s percentage of shared costs" aria-describedby="share"></div>
+<div id="customBox" class="mt" hidden></div>
+<p id="share" class="note space"></p></div>
+</section>
+<section><div class="row heading"><h2 class="head"><svg class="ic" aria-hidden="true"><use href="#ichart"/></svg> <span id="costTitle"></span></h2><span class="tag" id="delta"></span></div>
+
+<div class="expenseViews"><div class="switch mini" role="group" aria-label="Whose expenses"><button id="who0">Household</button><button id="who1">Person A</button><button id="who2">Person B</button></div><div class="switch mini basis" role="group" aria-label="Expenses as a share of income"><button id="costG">Gross</button><button id="costN">Net</button></div></div>
+<p class="fine space">Select a cost to edit its monthly inputs here. Shared bills are entered for the whole household.</p><div id="bars"></div><div class="table"><table class="compact breakdown"><thead><tr><th id="whoTitle">Household</th><th>Today</th><th>Loft</th><th>Change</th></tr></thead><tbody id="summaryRows"></tbody></table></div>
+<p id="costShare" class="fine space"></p><p class="note space" id="change"></p>
+<details class="mt"><summary>See individual bills</summary><div class="table"><table class="compact"><thead><tr><th>Expenses</th><th>Today</th><th>Loft</th><th>Change</th></tr></thead><tbody id="costs"></tbody></table></div></details>
+</section>
+<section class="all"><div class="row heading"><h2 class="head"><svg class="ic" aria-hidden="true"><use href="#iwallet"/></svg> Cash flow by person</h2><div class="switch mini basis" role="group" aria-label="Cash flow starting income"><button id="flowG">Gross</button><button id="flowN">Net</button></div><span class="tag" id="result" role="status"></span></div>
+<div class="table"><table id="overview"><thead><tr><th id="flowPeriod"></th><th>Person A</th><th>Person B</th><th>Household</th></tr></thead><tbody id="flowRows"></tbody></table></div><div class="incomeSummary"><div><div class="cap"><svg class="ic" aria-hidden="true"><use href="#iwallet"/></svg> <span id="balanceTitle">Left after savings</span></div><div class="big" id="balance"></div><div class="sub" id="balanceSub"></div></div></div>
+<p id="advice" class="note mt"></p><button class="link space" id="balanceSplit">Balance cash after January targets</button><p class="fine" id="balanceNote"></p></section>
+<section><div class="row heading"><h2 class="head"><svg class="ic" aria-hidden="true"><use href="#ihome"/></svg> Rent &amp; monthly spending</h2><div class="switch mini basis" role="group" aria-label="Housing as a share of pay"><button id="burnViewG">Gross</button><button id="burnViewN">Net</button></div></div><p class="fine space" id="burnRatio"></p>
+<div class="fields mt" id="burn"></div>
+<p class="fine space" id="carNote"></p><details class="mt"><summary>Itemize monthly spending</summary><p class="fine space">Applies to both homes. Move amounts out of other personal spending as you itemize them to avoid counting them twice.</p><div class="fields mt" id="items"></div></details>
+<p class="fine mt">The loft reduction can include less gas for visits to each other, one shared grocery trip, a shorter commute and an estimated 10% off groceries when buying together. Utility savings may be small because both already have roommates. Count those only if they aren’t already in the bill comparison.</p>
+<p class="fine space" id="foodNote"></p>
+<details class="mt" id="old" open><summary>Current rents &amp; bills</summary><div class="fields" id="current"></div></details>
+</section>
+<section><div class="row heading"><h2 class="head"><svg class="ic" aria-hidden="true"><use href="#ichart"/></svg> Utility ranges</h2><div class="switch mini basis" role="group" aria-label="Utilities as a share of pay"><button id="utilG">Gross</button><button id="utilN">Net</button></div><b id="utilTotal" class="positive"></b></div>
+<p class="note space">Monthly bills for the entire loft. Choose a column or edit any estimate. Current bills are set separately.</p>
+<div id="usage" class="usage"></div><p class="fine" id="rangeNotice" role="status"></p>
+<div id="utilBreak"></div><p id="utilRatio" class="fine space"></p>
+ <label class="checkline"><input type="checkbox" id="waterIncluded"> Water and sewer included in rent</label>
+<div class="row heading mt"><b>Electricity estimates</b><button class="link" id="resetPower">Reset electricity</button></div>
+<p class="fine mt" id="usageFoot"></p>
+</section>
+
+ <section class="all" id="savingsPlan"><div class="row heading"><h2 class="head"><svg class="ic" aria-hidden="true"><use href="#itarget"/></svg> Savings by person</h2><div class="switch mini basis" role="group" aria-label="Savings rate as a share of income"><button id="saveViewG">Gross</button><button id="saveViewN">Net</button></div><div class="tag" id="rate"></div></div>
+<div class="yearNav"><b>Plan year</b><button id="yrPrev" aria-label="Previous savings year">←</button><select id="planPick" aria-label="Savings year"></select><button id="yrNext" aria-label="Next savings year">→</button><span class="fine" id="yrStatus"></span><button id="inheritYear" hidden>Reset year</button></div>
+<p class="fine">Changes carry forward until you edit that setting again. FHSA targets apply to one year. The main budget and salary estimates stay in 2027.</p>
+<div class="startPlan" id="openingBox"><h3>Opening balances · January 1, 2027</h3><div class="comp" id="openingBalances"></div></div>
+<div class="comp" id="annualPeople"></div><p class="note mt">Set regular deposits below. FHSA comes first, then the emergency fund, general savings, retirement and extra house savings. Any automatic split uses the remaining cash. Unassigned money also counts toward the house.</p>
+<details class="space"><summary>How the automatic split and interest work</summary><p class="note">Each year the split targets the difference between the largest prior annual FHSA deposit and this year’s lower target. It uses cash left after regular deposits and the cushion, with catch-up during the year. These additional deposits have their own switch and bypass regular start dates. Choose “Leave as money left” to use regular deposits alone. General savings, retirement and the emergency fund stay outside the house goal.</p>
+<p class="note">Extra house savings earn monthly interest. Each month the account earns one twelfth of the annual rate on its opening balance. Deposits start earning the following month. The illustrative 2.5% rate is editable by person and year. Interest is shown before tax. Other house funds and money left earn no interest.</p></details>
+<div id="allocation" class="mt"></div><p class="fine space">Amounts below the inputs include all funded deposits for the selected year. Monthly values are annual averages. Balances run from January 1 to December 31 and include interest. Timed regular deposits begin the month after the selected emergency funds first fill. Full funds at opening qualify immediately.</p><p id="allocMessage" class="note"></p><div class="planBox mt"><h3>Balance after planned deposits</h3><div id="planGap"></div><p class="fine space">Negative amounts show how much is missing before reducing deposits. The combined figure nets both balances. Each person funds their own plan. The automatic split uses surplus cash only.</p><details class="mt"><summary>Monthly breakdown</summary><p class="fine space">Monthly targets include FHSA catch-up and the selected move-in costs. The average counts any missed FHSA amount once at year end.</p><div class="table"><table class="compact"><thead><tr><th>Period</th><th>Person A</th><th>Person B</th><th>Combined</th></tr></thead><tbody id="planRows"></tbody></table></div></details></div>
+<details class="mt" id="retSettings"><summary>Retirement returns &amp; employer matching</summary>
+<p class="note space">The employer matches a percentage of personal deposits up to a salary limit. For example, a 50% match on the first 4% of salary adds up to 2% of gross pay. The model applies the limit monthly. Annual returns are divided by 12 and applied to each opening monthly balance. Neither returns nor employer deposits use take-home pay.</p><div class="comp" id="pensionSettings"></div></details>
+<details class="mt" id="fhSettings"><summary>FHSA history and contribution settings</summary>
+<p class="note space">Person A’s standard plan is $8,000 per year, even when unused room allows $16,000. Select Maximum to use all available room for a particular year. Person B targets the maximum each year. Opening balances and lifetime contributions are separate.</p>
+<div class="comp" id="savingRules"></div>
+<p class="fine mt">The $40,000 cap applies to lifetime contributions. Investment gains and losses change the opening balance only. Check each person’s <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html" target="_blank" rel="noopener">CRA participation room</a>.</p></details>
+<details class="mt"><summary>Model an emergency withdrawal</summary><p class="note space">Enter one withdrawal per person, or leave it at $0. The model withdraws up to the available balance at the start of the selected month. Regular deposits then rebuild the fund. Retirement contributions already underway continue.</p><div class="comp" id="drawRules"></div></details>
+<div class="comp"><div><h3>Cash cushion</h3><div class="fields space" id="reserves"></div><p class="fine space">Held back for unexpected bills. This amount stays outside the house estimate.</p></div>
+<div class="panel"><h3>2027 FHSA tax savings</h3><p class="note" id="deduction"></p><p class="fine">Assumes same-year deductions and enough contribution room. Tax savings are excluded from spendable pay. Retirement savings are treated as after-tax deposits.</p></div></div>
+</section>
+<section class="all" id="projections">
+<div class="row heading"><h2 class="head"><svg class="ic" aria-hidden="true"><use href="#ichart"/></svg> Savings over time</h2>
+<div class="inline"><label class="fine" for="horizon">Projection</label><select id="horizon"><option value="12">1 year</option><option value="24" selected>2 years</option><option value="36">3 years</option><option value="48">4 years</option><option value="60">5 years</option><option value="72">6 years</option><option value="84">7 years</option><option value="96">8 years</option><option value="108">9 years</option><option value="120">10 years</option></select></div></div>
+<p class="note space">Balances from January 2027. FHSA and emergency balances include the amounts already saved. Money left is shown separately and included once in the house estimate. The extra house balance includes pre-tax interest. FHSA + extra house excludes unassigned money and is a subtotal. Use the slider to inspect a month.</p>
+<div class="row heading moveOpts"><label class="checkline"><input type="checkbox" id="includeMovePlot"> Include move-in costs</label><span class="fine" id="projectionMove"></span></div>
+<div class="plotKey" id="seriesKey"></div>
+<div class="probe"><label for="probeMonth" id="probeLabel">Month</label><input type="range" min="1" max="24" value="24" step="1" id="probeMonth"><span class="fine" id="probeCount"></span></div>
+<div class="plotGroup">
+ <div class="plotCard"><div class="row"><h3>Combined</h3><span class="fine" id="stamp2"></span></div><div class="plot" id="plot2"></div><div class="liveKey" id="live2"></div></div>
+ <div class="readCard"><div class="switch mini basis" role="group" aria-label="Table values"><button id="showBalance">Cumulative</button><button id="showFlow">This month</button></div><div class="table"><table class="compact"><thead><tr><th id="tableMonth">Month</th><th>Person A</th><th>Person B</th><th>Combined</th></tr></thead><tbody id="readRows"></tbody></table></div></div>
+ <div class="plotCard"><div class="row"><h3>Person A</h3><span class="fine" id="stamp0"></span></div><div class="plot" id="plot0"></div><div class="liveKey" id="live0"></div></div>
+ <div class="plotCard"><div class="row"><h3>Person B</h3><span class="fine" id="stamp1"></span></div><div class="plot" id="plot1"></div><div class="liveKey" id="live1"></div></div>
+</div>
+<p id="plotNotice" class="note mt"></p>
+<div class="row heading mt"><span class="fine">Hover or tap any chart to compare the same month. Select a line name above or below a chart to hide or show a line. Equal balances overlap.</span><button id="exportCurve" class="link">Export monthly CSV</button></div>
+<h3 class="mt">Where the money goes each year</h3><p class="fine space">The house balance includes starting house savings, both FHSAs, extra house deposits and their pre-tax interest and money left after cushions. Emergency savings show the annual change after any withdrawals. Retirement includes personal deposits, employer matches and growth. General savings are excluded from the house balance.</p>
+<div class="table"><table class="compact"><thead><tr><th>Year</th><th>FHSA target</th><th>FHSA added</th><th>Emergency</th><th>Retirement</th><th>General</th><th>House deposits</th><th>HISA interest</th><th>Money left</th><th>House balance</th></tr></thead><tbody id="yearFlows"></tbody></table></div>
+<details class="mt"><summary>Projection assumptions &amp; FHSA limits</summary>
+<p class="note">Income and expenses stay constant. The monthly model uses each person’s cash flow. When enabled, moving costs reduce January cash before savings. Positive leftover cash goes toward the house. Extra house savings include monthly compound interest before tax. Other returns and tax refunds are excluded. The CSV shows the cumulative values from the plots.</p>
+<p class="fine mt">Annual room is $8,000 plus up to $8,000 carried forward, subject to $40,000 in lifetime contributions. The model uses actual deposits to calculate unused room. Person A plans $8,000 per year and Person B targets the available maximum unless edited. Each month it divides the remaining target by the months left in the year. Any shortfall is shown in the yearly table. When a cap is reached, cash becomes available to the remaining savings categories. Future FHSA returns, withdrawals and transfers are excluded.</p>
+</details></section>
+<section class="all"><div class="row heading"><h2 class="head"><svg class="ic" aria-hidden="true"><use href="#icalc"/></svg> Income needed for this plan</h2><div class="switch mini basis" role="group" aria-label="Income target"><button id="targetG">Gross</button><button id="targetN">Net</button></div><span class="tag" id="salaryTarget"></span></div>
+<p class="note space" id="targetCopy"></p>
+<div class="table"><table><thead><tr><th>Person</th><th id="incomeBasis">Current / year</th><th>Needed / mo</th><th>Needed / year</th><th>Above target / yr</th><th>Net balance / mo</th></tr></thead><tbody id="targets"></tbody></table></div>
+<p class="fine mt">Targets cover January’s scheduled deposits, expenses and cushions before one-time costs. They exclude leftover cash and retirement starting later. Percentage contributions use their current dollar values. The actual forecast limits deposits to available cash.</p>
+</section>
+<section class="all">
+ <div class="row heading"><h2 class="head"><svg class="ic" aria-hidden="true"><use href="#ihome"/></svg> Move-in month</h2><label class="checkline"><input type="checkbox" id="includeMoveCard"> Include move-in costs</label><span class="tag warm" id="moveTotal"></span></div>
+ <div class="comp"><div><p class="note">Overlap is the share of each current rent still due after the loft lease starts. The first month of loft rent is already in regular expenses.</p>
+ <div class="fields mt" id="overlapFields"></div><p class="fine space">Enter 0 for no overlap or 0.5 for half a month. Other setup costs use the shared-cost split.</p></div>
+ <div><div class="table"><table class="compact"><thead><tr><th>One-time costs</th><th>Person A</th><th>Person B</th><th>Total</th></tr></thead><tbody id="movingRows"></tbody></table></div>
+ <p class="fine space" id="moveMessage"></p></div></div></section>
+ <section class="all" id="goalCard"><div class="row heading"><h2 class="head"><svg class="ic" aria-hidden="true"><use href="#ihome"/></svg> Time to a down payment</h2><label class="checkline"><input type="checkbox" id="includeMoveGoal"> Include move-in costs</label><div class="switch mini basis" role="group" aria-label="Down payment as a share of income"><button id="timelineG">Gross</button><button id="timelineN">Net</button></div></div><p class="fine space" id="timeRate"></p>
+<div class="comp"><div><div id="goalFields" class="fields"></div><p class="fine space" id="houseStart"></p><p class="note mt" id="goalPlan"></p>
+<p class="fine space" id="setup"></p></div>
+<div><div id="timelines"></div><p class="mt" id="delay"></p></div></div>
+<p class="fine mt">The estimate includes extra house deposits, pre-tax HISA interest, both FHSAs and all positive leftover cash after scheduled deposits and cushions. Emergency, retirement, general savings and tax refunds are excluded. Both scenarios use the same savings rules. Staying put uses current rent and spending, each person’s current utilities and the selected split for other shared bills. Dates are checked monthly for up to 30 years. A personal recurring deficit needs a revised split or budget before a date can be estimated.</p></section>
+<details class="card all"><summary>Assumptions, calculations &amp; sources</summary>
+<p><b>Current expenses.</b> Enter only the portion of each current bill paid by that person. Car insurance is a personal monthly provision for the annual bill in both homes. The two spending estimates cover all other regular costs. Add any omitted expenses such as transit, debt payments, phone bills, pets or tuition under monthly spending. Only count each expense once.</p>
+<p><b>Loft estimates.</b> Starting values are monthly allowances, including estimated taxes where applicable. $95 covers <a href="https://www.telus.com/en/shop/home-services/internet/plans" target="_blank" rel="noopener">TELUS internet</a>. Confirm the offer at this address. Check <a href="https://app.bchydro.com/accounts-billing/rates-energy-use/electricity-rates/residential-rates/tiered.html" target="_blank" rel="noopener">tiered rates</a> and ask for 12 months of bills. The low and high bills are illustrative scenarios. Reset electricity restores the modelled range, including heating, cooking and gaming. Heating schedules are illustrative until checked against the loft’s bills.</p> <p class="note">Cold months are November through February. March through October includes spring and autumn heating. The full-year figure averages all 12 monthly bills. Every month uses <a target="_blank" rel="noopener" href="https://canadaclimatecompare.com/vancouver/">1991–2020 Vancouver International Airport climate normals</a>. Outdoor temperature follows a daily cycle centred on each monthly mean, with amplitude based on the normal high and low. Cold snaps and unusually warm spells are excluded.</p><p class="note">Every 15 minutes the estimate tracks heat retained on each floor, heat lost outdoors and heat transfer through the stairwell. Each baseboard runs only as needed up to its rated power. At a lower setting, rooms cool naturally. The example assumes 75 W/°C of outdoor heat loss, divided 60/40 between the living area and bedrooms, and 30 W/°C between floors. Effective heat capacities are 400 and 300 Wh/°C. Average heat from people, appliances and sunlight is held at 160 and 100 W. Wind, open windows, changing sunlight, air conditioning and extra heat from changes to cooking or gaming are not modelled.</p> <p class="note">The <a target="_blank" rel="noopener" href="https://app.bchydro.com/accounts-billing/rates-energy-use/electricity-rates/residential-rates/tiered.html">BC Hydro tiered rate</a> used here is 23.44¢/day plus 11.87¢/kWh up to 22.1918 kWh/day, then 14.08¢/kWh. Includes a −1.5% <a href="https://www.bchydro.com/content/dam/BCHydro/customer-portal/documents/corporate/tariff-filings/electric-tariff/bchydro-electric-tariff.pdf" target="_blank" rel="noopener">rate rider</a> and 5% GST. Estimates use 2027 calendar months and current rates held flat. Actual billing cycles and future rates can differ.</p>
+<p>$45 allows for water and sewer. <a href="https://vancouver.ca/home-property-development/metered-rates.aspx" target="_blank" rel="noopener">Vancouver’s metered rates</a> vary by season. Ask the landlord how usage and fees are split and whether hot water is separate. $30 for tenant insurance is a placeholder. Check coverage and adjust if already counted. No savings from living together are assumed unless entered. The current comparison uses individual utility bills, splits other current housing equally and applies the selected split to shared living costs in both homes. Gross and net switches change income comparisons only. Spending always uses actual bills and after-tax cash.</p>
+<p><b>Income.</b> Estimates use <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032bc-jan/t4032bc-january-general-information.html" target="_blank" rel="noopener">2027 CRA payroll tables for BC</a>. Annual tax is calculated separately for each employee with basic personal credits, the Canada employment amount, CPP including CPP2, EI and the BC tax reduction. Monthly take-home pay is the annual average. Employer pensions, benefit premiums, non-employment income, tuition credits, transfers and refundable credits are excluded. Enter any other monthly payroll deductions as costs. Actual pay can vary.</p>
+<p><b>House savings.</b> Person A and Person B are assumed eligible with sufficient <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html" target="_blank" rel="noopener">FHSA participation room</a>. Check each CRA account before contributing. The first year of this projection assumes up to $8,000 in unused room carried forward. New accounts start with $8,000 of room. The usual lifetime limit is $40,000 per person. The estimated tax benefit assumes both <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/tax-deductions-fhsa-contributions.html" target="_blank" rel="noopener">claim their deductions</a> in the same tax year. It is excluded from monthly pay and is not a guaranteed refund.</p>
+<p><b>Decision rule.</b> The salary recommendation covers the household budget, selected savings and an unallocated cushion for surprises. Each person is assessed against their share of expenses. The timeline adds leftover cash to funded home deposits. The cushion does not replace an emergency fund. Check one-time moving costs and cash tied up in deposits separately. These figures are planning estimates.</p>
+</details></div>
+<footer class="fine" id="foot">Autosaved in this browser. Save a preset to keep a portable file.</footer></main>
+<div id="footerBar"><div class="wrap"><span class="tag" id="bottomPeriod"></span><span class="note">Person A <b id="leftA"></b></span><span class="note">Person B <b id="leftB"></b></span><span class="note">Combined <b id="leftAll"></b></span><a class="note goalLink" href="#goalCard">Time to goal <b id="goalTime"></b></a><button class="plain" id="top">Top</button></div></div>
+<dialog id="editCost" aria-labelledby="editTitle"><form id="costForm"><h2 id="editTitle"></h2><p class="note mt" id="editNote"></p><div class="fields mt" id="editFields"></div><div class="row heading mt"><button type="button" id="cancelCost">Cancel</button><button class="primary">Apply changes</button></div></form></dialog><dialog id="presets" aria-labelledby="presetTitle">
+<div class="row"><h2 id="presetTitle">Budget presets</h2><button class="plain" aria-label="Close" id="close"><svg class="ic" aria-hidden="true"><use href="#iclose"/></svg></button></div>
+<p class="note space">The current plan autosaves in this browser. Preset files include both salaries and savings in plain text. Use a named JSON file to keep a snapshot or move it between devices.</p>
+<div id="saveBox" class="mt"><label class="field">Preset name<input type="text" id="presetName" maxlength="70" placeholder="Our budget"></label>
+<div class="tools mt"><button class="primary" id="write">Save file</button><button id="linkFolder">Choose Budget folder</button><button hidden id="download">Download JSON</button></div>
+<p class="fine space" id="where"></p></div>
+<p id="msg" role="status" class="fine"></p>
+<h3>Load a saved budget</h3><div class="tools space"><button id="browse">Open JSON file</button><button id="refresh">List folder presets</button></div><input hidden id="file" type="file" accept=".json,application/json">
+<div class="shelf" id="folderItems"></div>
+<h3>Starting points</h3><div class="shelf" id="starter"></div>
+<p class="fine">These use example salaries. Loading a preset replaces the active browser plan. Previously saved files remain unchanged.</p>
+</dialog>
+<div id="hoverValue" role="tooltip" hidden></div><script>
+'use strict';
+const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v,put=(id,v)=>$(id).innerHTML=v;
+const fmt=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0}),money=n=>fmt.format(Math.abs(n)<.5?0:n),signed=n=>(n>=.5?'+':'')+money(n),pct=n=>(n*100).toFixed(1)+'%';
+const people=['Person A','Person B'],keys=['A','B'],accounts=['fhsa','home','retire','emergency','general'],labels=['FHSA','Extra house savings','Retirement','Emergency fund','General savings'],colours=['#156750','#649f89','#5b80a9','#e8ac45','#967eaf'];
+const cases=['Low','Typical','High'],billKeys=['wifi','power','water'],billNames=['Wi-Fi','Electricity','Water'];
+
+const priceFmt=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}),dollars=n=>priceFmt.format(Math.abs(n)<.005?0:n);
+const views=['summary','cost','flow','burnView','util','saveView','target','timeline'];
+const heatDefaults={occupied:21.5,night:21,setback:16.5,wake:405,leave:480,returnAt:1050,bed:1350,wakeEnd:510,bedEnd:1410,preheat:30,bedLead:60};
+const spendingTypes={spend:'Other personal spending',food:'Groceries',outings:'Dining & outings',gas:'Fuel & transit',phone:'Phone & subscriptions',pets:'Pets',debt:'Loan payments'};
+const personFields=(kind)=>keys.map((k,i)=>[kind+k,people[i]+' · '+spendingTypes[kind]]);
+const spendingFields=Object.keys(spendingTypes).flatMap(personFields);
+const spendingTotal=(x,k)=>Object.keys(spendingTypes).reduce((v,j)=>v+x[j+k],0);
+const extras15={version15:true,oldInsurance:0,oldPowerA:0,oldPowerB:0,oldWaterA:0,oldWaterB:0,oldWifiA:0,chartMask:127,chartMonthly:false,
+ ...Object.fromEntries(spendingFields.map(([key])=>[key,0])),
+ ...Object.fromEntries(keys.flatMap(k=>[['startHome'+k,0],['startRet'+k,0],['startGen'+k,0],['matchOn'+k,0],['matchRate'+k,100],['matchLimit'+k,4],['retRate'+k,0]]))};
+
+const options4={...heatDefaults,...extras15,carA:130,carB:140,planYear:2027,yearPlans:{},hisaA:2.5,hisaB:2.5,autoSplitA:1,autoSplitB:0,splitGenA:20,splitGenB:20,splitRetA:20,splitRetB:20,janOpening:true,drawA:0,drawB:0,drawAtA:1,drawAtB:1,custom27A:false,custom27B:false,custom28A:false,custom28B:false,customValueA:false,customValueB:false,plan27A:8000,plan27B:8000,plan28A:8000,plan28B:8000,marketA:0,marketB:8000,openedA:0,openedB:8000,carryA:0,carryB:0,startEFA:2000,startEFB:3000,whenHomeA:1,whenHomeB:1,beginHomeA:13,beginHomeB:13,whenA:1,whenB:1,beginA:13,beginB:13,simpleSavings:true,horizon:24,includeMove:true,loss:75,fahrenheit:false,powerPeriod:1,summary:true,cost:true,flow:true,burnView:true,util:true,saveView:true,target:false,timeline:true,who:0,
+ waterIncluded:false,tank:false,estimate:false,floor1:2.5,floor2:1.5,
+ ovenW:1500,ovenH:7,stoveW:1000,stoveH:6,pcW:400,pcH:18,otherKwh:160,tankKwh:150,overlapA:.5,overlapB:.5};
+const caps={chartMask:127,matchOnA:1,matchOnB:1,matchRateA:500,matchRateB:500,matchLimitA:100,matchLimitB:100,retRateA:100,retRateB:100,planYear:2056,hisaA:100,hisaB:100,autoSplitA:1,autoSplitB:1,splitGenA:100,splitGenB:100,splitRetA:100,splitRetB:100,drawA:10000,drawB:10000,drawAtA:360,drawAtB:360,plan27A:16000,plan27B:16000,plan28A:16000,plan28B:16000,openedA:40000,openedB:40000,carryA:8000,carryB:8000,startEFA:10000,startEFB:10000,whenHomeA:4,whenHomeB:4,beginHomeA:360,beginHomeB:360,whenA:4,whenB:4,beginA:360,beginB:360,who:2,powerPeriod:2,loss:300,wake:1425,leave:1425,returnAt:1425,bed:1425,wakeEnd:1425,bedEnd:1425,preheat:120,bedLead:120,pcH:168,ovenH:168,stoveH:168,overlapA:36,overlapB:36};
+const monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const monthDays=[31,28,31,30,31,30,31,31,30,31,30,31];
+// 1991–2020 Vancouver International Airport normals. Mean, daily min, daily max in °C.
+const normals=[[4.1,1.4,6.8],[4.7,1.5,7.9],[6.7,3.3,10.1],[9.4,5.7,13.1],[13,9,16.9],[15.8,11.9,19.6],[18.2,13.9,22.4],[18.2,14,22.4],[15.2,11.2,19.1],[10.3,7,13.5],[6.4,3.6,9.3],[3.9,1.2,6.6]];
+const winter=i=>i<2||i>=10;
+const seasons=a=>[sum(a.filter((_,i)=>!winter(i)))/8,sum(a)/12,sum(a.filter((_,i)=>winter(i)))/4];
+const outdoor=normals.map(([mean,lo,hi])=>Array.from({length:96},(_,j)=>mean+(hi-lo)*.5*Math.cos(2*Math.PI*((j+.5)/4-15)/24)));
+function hydro(kwh,days=365/12){
+ const tier=22.1918*days;
+ return (days*.2344+Math.min(kwh,tier)*.1187+Math.max(0,kwh-tier)*.1408)*.985*1.05
+}
+function validSchedule(x){
+ return x.wake<x.leave&&x.leave<x.returnAt&&x.returnAt<x.bed&&x.wakeEnd<x.bedEnd&&x.wake>=x.preheat&&x.wakeEnd>=x.preheat&&x.bed-x.bedLead>=x.returnAt&&x.bedEnd-x.bedLead>x.wakeEnd
+}
+function dayPlan(x,weekend){
+ const wake=weekend?x.wakeEnd:x.wake,bed=weekend?x.bedEnd:x.bed;
+ const living=[],sleep=[];
+ for(let j=0;j<96;j++){
+  const t=j*15;
+  const occupied=weekend||t<x.leave||t>=Math.max(x.leave,x.returnAt-x.preheat);
+  living.push(t>=wake-x.preheat&&t<bed&&occupied?1:0);
+  sleep.push(t<wake||t>=bed?2:(!weekend&&t<x.leave)||t>=bed-x.bedLead?1:0)
+ }
+ return [living,sleep]
+}
+// Each quarter-hour, apply heat lost outdoors, heat shared across the stairwell,
+// internal gains and enough baseboard energy to approach each thermostat target.
+function heating(x,home,loss){
+ const targets=[x.setback,home,x.night],plan=[dayPlan(x,false),dayPlan(x,true)];
+ const down=Array(12).fill(0),up=Array(12).fill(0);
+ const w1=.60*loss,w2=.40*loss,max1=x.floor1*1000,max2=x.floor2*1000;
+ let t1=home,t2=x.night,day=-7,miss=0;
+ for(let m=-1;m<12;m++){
+  const temp=outdoor[m<0?11:m],days=m<0?7:monthDays[m];
+  for(let d=0;d<days;d++,day++){
+   const sched=plan[((day+11)%7)>=5?1:0]; // 1 Jan 2027 is Friday.
+   for(let q=0;q<96;q++){
+    const a=targets[sched[0][q]],b=targets[sched[1][q]],exchange=30*(t2-t1);
+    const free1=t1+(.25/400)*(w1*(temp[q]-t1)+exchange+160);
+    const free2=t2+(.25/300)*(w2*(temp[q]-t2)-exchange+100);
+    const watts1=clamp((a-free1)*1600,0,max1),watts2=clamp((b-free2)*1200,0,max2);
+    t1=free1+watts1/1600;t2=free2+watts2/1200;
+    if(m>=0){
+     down[m]+=watts1/4000;up[m]+=watts2/4000;
+     if((sched[0][q]===1&&t1<a-1)||(sched[1][q]===1&&t2<b-1))miss+=.25
+    }
+   }
+  }
+ }
+ return {down,up,miss}
+}
+const powerBill=(x,e,index)=>x['power'+index];
+
+const pCache=new Map();
+function electricity(x){
+ const relevant=[...Object.keys(heatDefaults), 'loss','floor1','floor2','ovenW','ovenH','stoveW','stoveH','pcW','pcH','otherKwh','tank','tankKwh'];
+ const tag=relevant.map(k=>x[k]).join('|');
+ if(pCache.has(tag))return pCache.get(tag);
+ const use=k=>x[k+'W']*.001*x[k+'H']*365/84;
+ const base=[x.otherKwh,use('oven'),use('stove'),use('pc'),x.tank?x.tankKwh:0];
+ const byDay=sum(base)*12/365;
+ function forecast(home,loss){
+  const {down,up,miss}=heating(x,home,loss);
+  const original=down.map((v,i)=>v+up[i]+byDay*monthDays[i]);
+  const energy=original;
+  const charges=energy.map((v,i)=>hydro(v,monthDays[i]));
+  return {down,up,energy,charges,estimate:seasons(charges),miss}
+ }
+ const result=forecast(x.occupied,x.loss),{down,up,energy,charges}=result;
+ const itemCost=kw=>sum(energy.map((t,i)=>charges[i]-hydro(Math.max(0,t-kw[i]),monthDays[i])))/12;
+ const perMonth=n=>monthDays.map(d=>n*d*12/365);
+ const change=x.occupied<25?1:-1;
+ const out={...result,base,average:sum(energy)/12,avgDown:sum(down)/12,avgUp:sum(up)/12,
+ pc:itemCost(perMonth(base[3])),cooking:itemCost(perMonth(base[1]+base[2])),hot:itemCost(perMonth(base[4])),heatCost:itemCost(down.map((v,i)=>v+up[i])),
+ change,alt:forecast(x.occupied+change,x.loss).estimate,
+ light:forecast(x.occupied,x.loss*.75).estimate,heavy:forecast(x.occupied,x.loss*1.25).estimate};
+ if(pCache.size>15)pCache.clear();pCache.set(tag,out);
+ return out
+}
+function billsFor(x,i,power){
+ return [x['wifi'+i],powerBill(x,power,i),x.waterIncluded?0:x['water'+i]]
+}
+function comparison(x,m,who){
+ const i=who-1,w=i<0?1:m.shares[i],oldOther=x.oldOther*(i<0?1:.5);
+ const part=arr=>i<0?sum(arr):arr[i];
+ const old=m.today[0].map((_,j)=>part(m.today.map(r=>r[j])));
+ const current=[part([x.oldA,x.oldB]),sum(old),oldOther+x.oldInsurance*(i<0?1:.5),part(m.costs),part([x.carA,x.carB])];
+ const loft=[x.rent*w,m.utilities*w,(x.insurance+x.other)*w,part(m.personal),current[4]];
+ const bills=m.billParts[x.scenario].map(b=>b*w);
+ return {old,current,loft,w,bills,who:['Household','Person A','Person B'][who],prior:sum(current),total:sum(loft)}
+}
+function spendingChart(x,m,f,per){
+ const {old,current,loft,w,bills,who,prior,total}=comparison(x,m,x.who);
+ const income=(x.cost?m.pay:m.tax.map(t=>t.gross/12)),den=x.who?income[x.who-1]:sum(income);
+ const amount=n=>dollars(n*f),delta=total-prior;
+ const F=n=>money(n*f);
+ const names=['Rent','Electricity','Water','Wi-Fi','Tenant insurance & other','Living costs','Car insurance'],colours=['#12664f','#efb34f','#568ace','#9563ac','#7181a3','#85b9ac','#ae6684'];
+ const nowList=[current[0],old[1],old[2],old[0],...current.slice(2)],nextList=[loft[0],bills[1],bills[2],bills[0],...loft.slice(2)];
+ set('whoTitle',who);set('delta',signed(delta*f)+per);$('delta').className='tag'+(delta>0?' warm':'');
+ $('hoverValue').hidden=true;
+ const bar=(label,values,n)=>'<div class="chart"><div class="row"><span>'+label+'</span><b>'+amount(n)+'</b></div><div class="bar">'+values.map((v,i)=>{
+  if(v<=0)return '';
+  const info=who+' · '+label+' · '+names[i]+' · '+amount(v)+per;
+  return '<button class="segment" type="button" aria-label="'+info+'" data-info="'+info+'" style="background:'+colours[i]+';width:'+100*v/Math.max(1,total,prior)+'%"></button>'
+ }).join('')+'</div></div>';
+ put('bars',bar('Current',nowList,prior)+bar('Loft',nextList,total));
+ function expenseRow(label,v0,v1,colour='',highlight=false){
+  const edit=(v,side)=>'<button type="button" class="changeCost" data-edit="'+label+'" data-side="'+side+'" aria-label="Edit '+who+' '+(side?'loft':'current')+' '+label+'">'+amount(v)+'</button>';
+  return '<tr class="'+(highlight?'result':'')+'"><td>'+(colour?'<i class="dot" style="background:'+colour+'"></i>':'')+label+'</td><td>'+edit(v0,0)+'</td><td>'+edit(v1,1)+'</td><td>'+((v1-v0)*f>=.005?'+':'')+amount(v1-v0)+'</td></tr>'
+ }
+ put('summaryRows',names.map((label,j)=>expenseRow(label,nowList[j],nextList[j],colours[j])).join('')+expenseRow('Total',prior,total,'',true));
+ set('costShare',den?'Expenses use '+pct(prior/den)+' of '+(x.cost?'net':'gross')+' pay today and '+pct(total/den)+' at the loft.':'Enter a salary to compare income shares.');
+ const housing=sum(loft.slice(0,3));
+ put('change',who+' · <b>'+amount(housing)+per+'</b> for housing. '+(Math.abs(delta)<.005?'Total costs stay the same.':'Moving costs <b>'+money(Math.abs(delta*12))+(delta>0?' more':' less')+' per year.</b>'));
+ const details=[['Rent',current[0],loft[0]],['Wi-Fi',old[0],bills[0]],['Electricity',old[1],bills[1]],['Water',old[2],bills[2]],['Tenant insurance',x.oldInsurance*(x.who ? .5 : 1),x.insurance*w],['Other housing',x.oldOther*(x.who ? .5 : 1),x.other*w],['Housing',sum(current.slice(0,3)),housing],['Living costs',current[3],loft[3]],...Object.entries(spendingTypes).map(([key,title])=>{const v=x.who?x[key+keys[x.who-1]]:x[key+'A']+x[key+'B'];return ['↳ '+title,v,v*(m.living?1-m.cut/m.living:1)]}),['↳ Shared spending',x.common*w,x.common*w*(m.living?1-m.cut/m.living:1)],['Car insurance',current[4],loft[4]],['Total',prior,total]];
+ put('costs',details.map(([name,a,b])=>expenseRow(name,a,b,'',name==='Housing'||name==='Total')).join(''));
+}
+function bindChart(){
+ for(const id of ['summaryRows','costs'])$(id).onclick=e=>{const b=e.target.closest('[data-edit]');if(b)editCost(b.dataset.edit,+b.dataset.side)};
+ const tip=$('hoverValue'),bars=$('bars');
+ function show(e){
+  const b=e.target.closest('.segment');if(!b)return;
+  tip.textContent=b.dataset.info;tip.hidden=false;
+  const rc=b.getBoundingClientRect(),x=e.clientX||rc.left+rc.width/2;
+  tip.style.left=clamp(x-tip.offsetWidth/2,6,window.innerWidth-tip.offsetWidth-6)+'px';
+  tip.style.top=(rc.top>tip.offsetHeight+12?rc.top-tip.offsetHeight-9:rc.bottom+9)+'px'
+ }
+ const hide=()=>tip.hidden=true;
+ bars.onpointerover=bars.onfocusin=bars.onclick=show;
+ bars.onpointerout=bars.onfocusout=hide;
+ bars.onkeydown=e=>{if(e.key==='Escape')hide()};
+ window.addEventListener('scroll',hide,{passive:true});window.addEventListener('resize',hide);
+ document.addEventListener('pointerdown',e=>{if(!bars.contains(e.target))hide()});
+}
+function editCost(label,side){
+ const loft=!!side,owners=s.who?[keys[s.who-1]]:keys,fields=[],id=s.scenario;
+ const add=(k,title)=>fields.push([k,title]),each=(kind,title)=>owners.forEach(k=>add(kind==='oldWifi'&&k==='B'?'oldWifi':kind+k,people[keys.indexOf(k)]+' · '+title));
+ const all=label==='Total',housing=label==='Housing'||all;
+ if(housing||label==='Rent')loft?add('rent','Rent · household'):each('old','Rent');
+ for(const [key,title,old] of [['wifi','Wi-Fi','oldWifi'],['power','Electricity','oldPower'],['water','Water','oldWater']]){
+  if(housing||label===title)loft?add(key+id,title+' · '+cases[id]+' household'):each(old,title)
+ }
+ if(housing||label.includes('insurance & other')||label==='Tenant insurance'||label==='Other housing'){
+  if(loft){if(label!=='Other housing')add('insurance','Tenant insurance · household');if(label!=='Tenant insurance')add('other','Other housing · household')}
+  else{if(label!=='Other housing')add('oldInsurance','Tenant insurance · household');if(label!=='Tenant insurance')add('oldOther','Other housing · household')}
+ }
+ const living=label==='Living costs'||all;
+ if(living||label.startsWith('↳')){
+  for(const [key,title] of Object.entries(spendingTypes))if(living||label==='↳ '+title)each(key,title);
+  if(living||label==='↳ Shared spending')add('common','Shared spending · household');
+  if(loft)add('cut','Loft reduction · household')
+ }
+ if(all||label==='Car insurance')each('car','Car insurance');
+ const modal=$('editCost'),water=loft&&(housing||label==='Water');
+ set('editTitle',(loft?'Loft':'Today')+' · '+label.replace('↳ ',''));
+ set('editNote','Enter monthly dollars. Household bills are split automatically. Personal spending and car insurance apply to both homes.'+(loft?' Loft utilities use the '+cases[id].toLowerCase()+' column.':''));
+ put('editFields',fields.map(([k,title],j)=>'<label class="field">'+title+'<span class="money">$<input id="edit'+j+'" type="number" required min="0" step="any" max="99999999" value="'+s[k]+'" inputmode="decimal"></span></label>').join('')+(water?'<label class="checkline"><input type="checkbox" id="waterEdit">Water included in rent</label>':''));
+ if(water){const box=$('waterEdit'),el=$('edit'+fields.findIndex(([k])=>k==='water'+id));box.checked=s.waterIncluded;box.onchange=()=>el.disabled=box.checked;box.onchange()}
+ $('cancelCost').onclick=()=>modal.close();
+ $('costForm').onsubmit=e=>{
+  e.preventDefault();fields.forEach(([k],j)=>{s[k]=Number($('edit'+j).value.replaceAll(',',''))});
+  if(water)s.waterIncluded=$('waterEdit').checked;
+  modal.close();sync()
+ };
+ modal.showModal();modal.scrollTop=0;formatInputs();if(!$('edit0').disabled)$('edit0').focus()
+}
+
+function plainField(k,label,hide=false){
+ return '<label class="field">'+(hide?'':label)+'<span class="money"><input aria-label="'+label+'" type="number" required min="0" step="any" inputmode="decimal" data-key="'+k+'"></span></label>'
+}
+const tempLabels={occupied:'Home · occupied rooms',night:'Sleeping · bedrooms',setback:'Away or room unused'};
+const tempRange={occupied:[16,25],night:[14,24],setback:[12,22]};
+const tempPair=t=>[+t.toFixed(1)+'°C',+(32+1.8*t).toFixed(1)+'°F'];
+const timeNames={wake:'Wake up',leave:'Leave for work',returnAt:'Return home',bed:'Bedtime',wakeEnd:'Wake up',bedEnd:'Bedtime',preheat:'Living area lead',bedLead:'Bedroom lead'};
+function powerDefaults(x){
+ const e=electricity({...x,...heatDefaults,loss:75});
+ return {power0:Math.round(e.light[1]),power1:Math.round(e.estimate[1]),power2:Math.round(e.heavy[1])}
+}
+const series=['FHSA','Retirement','Emergency fund','General savings','Extra house (HISA)','Money left','FHSA + extra house'];
+const inks=['#14765b','#3966b0','#c4700a','#9550ac','#068ca0','#c44a49','#25264e'];
+const chartPeople=['Person A','Person B','Combined'];
+const visibleSeries=series.map(()=>true);
+let plotInterest,plotPension;
+let atMonth=null,plotData=null,plotSizes=[],lastHorizon=null,hoverPlot=-1,resizeFrame=0;
+function monthName(k){return k===0?'Start':monthNames[(k-1)%12]+' '+(2027+Math.floor((k-1)/12))}
+// Every month allocates each person's cash once. Indices follow the chart legend.
+const EF=10000;
+const annualMax=(prior,carry)=>Math.min(8000+carry,Math.max(0,40000-prior));
+const max2027=(x,k)=>annualMax(x['opened'+k],x['carry'+k]);
+const fhStart=(x,k)=>x['market'+k];
+const openingFHSA=x=>fhStart(x,'A')+fhStart(x,'B');
+const fhDefault=(k,room)=>k==='A'?Math.min(8000,room):room;
+const fhTarget=(x,k,year,room)=>Math.min(room,year<=28?(x['custom'+year+k]?x['plan'+year+k]:fhDefault(k,room)):(x.yearPlans?.[year+2000]?.['fhOverride'+k]??fhDefault(k,room)));
+const newDeposits=(v,opening)=>sum(v.slice(0,5))-sum(opening.slice(0,5));
+const houseFunds=row=>row[0]+row[4]+Math.max(0,row[5]);
+function depositsActive(x,key,i,month,ready){
+ const mode=x['when'+key];
+ return mode===0||mode===1&&ready[i]||mode===2&&ready.every(Boolean)||mode===3&&month>=x['begin'+key]
+}
+const firstYear=2027,lastYear=2056;
+const annualField=k=>/^(home|general|retire|emergency)[AB](Unit)?$|^(matchOn|matchRate|matchLimit|retRate|buffer|hisa|when|whenHome|begin|beginHome|splitGen|splitRet|autoSplit)[AB]$/.test(k);
+function yearSettings(x,year){
+ let a=x;
+ for(let y=firstYear+1;y<=year;y++){
+  const edits=x.yearPlans?.[y];
+  if(edits)a={...a,...edits};
+ }
+ return a
+}
+function setSchedule(changes){
+ if(s.planYear===firstYear){Object.assign(s,changes);return}
+ const y=s.planYear;
+ s.yearPlans={...s.yearPlans,[y]:{...s.yearPlans[y],...changes}}
+}
+function setPlanField(key,value){
+ if(!annualField(key)){s[key]=value;return}
+ const settings=yearSettings(s,s.planYear),edit={[key]:value};
+ if(/^(home|general|retire|emergency)[AB]$/.test(key))edit[key+'Unit']=settings[key+'Unit'];
+ if(/^split(Gen|Ret)/.test(key)){
+  const other=(key.startsWith('splitGen')?'splitRet':'splitGen')+key.at(-1);
+  edit[other]=Math.min(settings[other],100-value)
+ }
+ setSchedule(edit)
+}
+function calcYears(x,pay,tax){
+ const years=[];
+ let conf=x;
+ for(let y=firstYear;y<=lastYear;y++){
+  if(x.yearPlans?.[y])conf={...conf,...x.yearPlans[y]};
+  const raw=both((k,i)=>accounts.map(a=>a==='fhsa'?0:monthly(conf[a+k],conf[a+k+'Unit'],pay[i],tax[i].gross/12)));
+  years.push({conf,raw})
+ }
+ return years
+}
+function validateYears(o,res){
+ if(!Number.isInteger(res.planYear)||res.planYear<firstYear)throw Error('Invalid plan year');
+ if(!o.yearPlans||typeof o.yearPlans!=='object'||Array.isArray(o.yearPlans))throw Error('Invalid yearly savings');
+ res.yearPlans={};
+ for(const [key,entry] of Object.entries(o.yearPlans)){
+  if(!/^20\d\d$/.test(key)||+key<=firstYear||+key>lastYear||!entry||typeof entry!=='object'||Array.isArray(entry))throw Error('Invalid savings year');
+  const safe={};
+  for(const [name,v] of Object.entries(entry)){
+   if(!annualField(name)&&!(/^fhOverride[AB]$/.test(name)&&+key>2028))throw Error('Invalid yearly setting');
+   if(name.endsWith('Unit')){if(!['mo','yr','pc','pg'].includes(v))throw Error('Unknown unit')}
+   else if(!Number.isFinite(v)||v<0||v>(name.startsWith('fhOverride')?16000:limit(name,entry))||(/^(when|begin|autoSplit)/.test(name)&&(!Number.isInteger(v)||name.startsWith('begin')&&v<1)))throw Error('Invalid yearly amount');
+   safe[name]=v
+  }
+  res.yearPlans[key]=safe
+ }
+ for(const year of [firstYear,...Object.keys(res.yearPlans)]){
+  const c=yearSettings(res,+year);
+  for(const k of keys){
+   if(!Number.isInteger(c['matchOn'+k])||c['splitGen'+k]+c['splitRet'+k]>100.000001||!Number.isInteger(c['autoSplit'+k]))throw Error('Invalid allocation');
+   for(const a of accounts.slice(1))if(c[a+k]>limit(a+k,c))throw Error('Invalid contribution')
+  }
+ }
+}
+function yearResult(x,p,i,idx){
+ const a=idx*12,b=a+12,from=p.rows[i][a],end=p.rows[i][b],k=keys[i],entry=p.ledger[i][idx];
+ const saved=[0,4,1,2,3].map(j=>end[j]-from[j]+(j===2?entry.draw:0)-(j===4?entry.interest:j===1?entry.match+entry.growth:0));
+ return {from,end,saved,left:end[5]-from[5],entry,total:sum(saved),house:end[0]-from[0]+end[4]-from[4]+Math.max(0,end[5])-Math.max(0,from[5])}
+}
+function forecast(x,m,stay=false,n=360,noMove=false){
+ const full=both(k=>x['startEF'+k]>=EF?0:null),firstRet=[null,null],firstHome=[null,null];
+ const fhFull=both(k=>x['opened'+k]>=40000?0:null),annualFull=[null,null],drawn=[0,0],refilled=[null,null];
+ const rows=both(k=>[[fhStart(x,k),x['startRet'+k],x['startEF'+k],x['startGen'+k],x['startHome'+k],0]]);
+ rows.push([rows[0][0].map((v,j)=>v+rows[1][0][j])]);
+ const rates=both((k,i)=>m.pay[i]-m.cushion[i]-(stay?m.priorCost[i]:m.spending[i]));
+ let blocked=false;
+ const peak=[0,0],ledger=[[],[]],interest=[[0],[0],[0]];
+ const margins=[[],[]],pension=both(()=>[[0,0]]);pension.push([[0,0]]);
+ let hit=x.bank+houseFunds(rows[2][0])>=x.goal?0:null;
+ const yearStart=[0,0],annual=[0,0],carry=[x.carryA,x.carryB],targets=[[],[]],rooms=[[],[]],available=[0,0];
+ for(let t=1;t<=n;t++){
+  const idx=Math.floor((t-1)/12),month=(t-1)%12,{conf,raw}=m.periods[idx];
+  if(month===0&&hit===null)blocked=keys.some((k,i)=>rates[i]+m.cushion[i]-conf['buffer'+k]<-.005);
+  const ready=full.map(v=>v!==null);
+  for(let i=0;i<2;i++){
+   const k=keys[i],prev=rows[i][t-1],v=prev.slice();
+   if(t===x['drawAt'+k]){
+    drawn[i]=Math.min(x['draw'+k],v[2]);v[2]-=drawn[i]
+   }
+   const [,extra,retire,emerg,general]=raw[i];
+   const active=depositsActive(conf,k,i,t,ready),houseActive=depositsActive(conf,'Home'+k,i,t,ready);
+   const availableCash=rates[i]+m.cushion[i]-conf['buffer'+k];
+   let cash=availableCash+Math.min(0,prev[5])-(t===1&&!stay&&!noMove&&x.includeMove?m.moving[i]:0);
+   const earned=prev[4]*conf['hisa'+k]/1200;
+   v[4]+=earned;interest[i].push(interest[i][t-1]+earned);
+   function take(j,want){
+    const deposit=Math.max(0,Math.min(cash,want));v[j]+=deposit;cash-=deposit;return deposit
+   }
+   function reserve(want){return take(2,Math.min(want,EF-v[2]))}
+   // Only actual deposits consume annual and lifetime room.
+
+   if(month===0){
+    yearStart[i]=v[0];
+    const used=x['opened'+k]+v[0]-rows[i][0][0];
+    available[i]=annualMax(used,carry[i]);
+    rooms[i].push(available[i]);
+    annual[i]=fhTarget(x,k,27+Math.floor((t-1)/12),available[i]);
+    targets[i].push(annual[i]);
+    const gap=Math.max(0,peak[i]-annual[i]);
+    ledger[i].push({gap,peak:peak[i],target:conf['autoSplit'+k]?gap:0,allocated:0,bonus:[0,0,0,0,0],match:0,growth:0,interest:0,draw:0,missed:0,firstHome:null,firstRet:null});
+   }
+   const entry=ledger[i][idx];entry.interest+=earned;
+   if(t===x['drawAt'+k])entry.draw=drawn[i];
+   const due=(annual[i]-(v[0]-yearStart[i]))/(12-month);
+   take(0,Math.min(due,available[i]-(v[0]-yearStart[i])));
+   if(fhFull[i]===null&&x['opened'+k]+v[0]-rows[i][0][0]>=40000-1e-6)fhFull[i]=t;
+   if(t<=12&&annualFull[i]===null&&annual[i]>0&&v[0]-yearStart[i]>=annual[i]-1e-6)annualFull[i]=t;
+   if(month===11){
+    carry[i]=clamp(available[i]-(v[0]-yearStart[i]),0,8000);
+    peak[i]=Math.max(peak[i],v[0]-yearStart[i])
+   }
+   const wanted=Math.min(emerg,EF-v[2])+general+(active?retire:0)+(houseActive?extra:0);
+   const before=cash;
+   margins[i].push(availableCash-wanted-due-(t===1&&!stay&&!noMove&&x.includeMove?m.moving[i]:0));
+   reserve(emerg);take(3,general);
+   if(active&&take(1,retire)>1e-7){if(firstRet[i]===null)firstRet[i]=t;if(entry.firstRet===null)entry.firstRet=t}
+   if(houseActive&&take(4,extra)>1e-7){if(firstHome[i]===null)firstHome[i]=t;if(entry.firstHome===null)entry.firstHome=t}
+   entry.missed+=Math.max(0,wanted-(before-cash));
+   // Separate annual split, after scheduled deposits. Recover earlier shortfalls if cash permits.
+   const pool=Math.max(0,Math.min(cash,entry.target*(month+1)/12-entry.allocated));
+   if(pool>0){
+    const gen=pool*conf['splitGen'+k]/100,ret=pool*conf['splitRet'+k]/100;
+    entry.bonus[4]+=take(3,gen);entry.bonus[2]+=take(1,ret);entry.bonus[1]+=take(4,Math.max(0,pool-gen-ret));
+    entry.allocated+=pool
+   }
+   const emp=Math.max(0,v[1]-prev[1]),maxEligible=x['pay'+k]*conf['matchLimit'+k]/1200;
+   const match=conf['matchOn'+k]?Math.min(emp,maxEligible)*conf['matchRate'+k]/100:0;
+   const growth=prev[1]*conf['retRate'+k]/1200;
+   entry.match+=match;entry.growth+=growth;v[1]+=match+growth;
+   pension[i].push([pension[i][t-1][0]+match,pension[i][t-1][1]+growth]);
+   if(v[2]>=EF-1e-7){
+    v[2]=EF;if(full[i]===null)full[i]=t;
+    if(drawn[i]>0&&refilled[i]===null)refilled[i]=t
+   }
+   // Track unassigned cash separately so changing its label doesn't change the goal.
+   v[5]=Math.max(0,prev[5])+cash;
+   rows[i].push(v)
+  }
+  interest[2].push(interest[0][t]+interest[1][t]);
+  pension[2].push(pension[0][t].map((v,j)=>v+pension[1][t][j]));
+  const total=rows[0][t].map((v,j)=>v+rows[1][t][j]);rows[2].push(total);
+  if(hit===null&&!blocked&&x.bank+houseFunds(total)>=x.goal-1e-7&&rows[0][t][5]>=-.005&&rows[1][t][5]>=-.005)hit=t;
+ }
+ return {margins,pension,ledger,interest,rows,full,fhFull,annualFull,drawn,refilled,firstRet,firstHome,hit,blocked,rates,targets,rooms}
+}
+function projection(x,m){
+ return (x&&m.forecast||forecast(x,m)).rows.map(r=>r.slice(0,x.horizon+1).map(v=>[...v,v[0]+v[4]]))
+}
+function rangeFor(groups){
+ let lo=0,hi=0;
+ for(const rows of groups)for(const vals of rows)for(let j=0;j<vals.length;j++){
+  if(visibleSeries[j]){lo=Math.min(lo,vals[j]);hi=Math.max(hi,vals[j])}
+ }
+ if(hi-lo<.01)hi=100;
+ const step0=(hi-lo)/4,mag=10**Math.floor(Math.log10(step0)),step=mag*([1,2,2.5,5,10].find(n=>n>=step0/mag)||10);
+ return {lo:Math.floor(lo/step)*step,hi:Math.ceil(hi/step)*step,step}
+}
+const axisMoney=n=>(n<-.001?'−':'')+'$'+new Intl.NumberFormat('en-CA',{notation:'compact',maximumFractionDigits:2}).format(Math.abs(n)<.001?0:Math.abs(n));
+function plotSVG(id,axes,w){
+ const {lo,hi,step}=axes,H=246,L=w<400?52:63,R=w-14,T=18,B=211,rows=plotData[id],n=rows.length-1;
+ const X=k=>L+(R-L)*k/n,Y=v=>B-(B-T)*(v-lo)/(hi-lo);
+ plotSizes[id]={X,Y,L,R,T,B,w};
+ let parts=['<svg viewBox="0 0 '+w+' '+H+'" role="img" aria-label="'+chartPeople[id]+' cumulative amounts, January 2027 to '+monthName(n)+'"><g fill="#526862" font-size="12" font-family="Segoe UI,system-ui,sans-serif">'];
+ for(let j=0;j<=Math.round((hi-lo)/step);j++){
+  const value=lo+j*step,y=Y(value);
+  parts.push('<path d="M'+L+' '+y+'H'+R+'" stroke="'+(Math.abs(value)<.001?'#879d94':'#deebe4')+'"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+axisMoney(value)+'</text>')
+ }
+ const interval=[1,2,3,4,6,9,12,18,24,36,48,60].find(k=>n/k<=Math.max(2,Math.floor((R-L)/65)))||n;
+ for(let j=1;j<=n;j++){
+  const yearEnd=j%12===0;
+  parts.push('<path d="M'+X(j)+' '+B+'v'+(yearEnd?7:4)+'" stroke="'+(yearEnd?'#507268':'#b1c6be')+'"/>');
+  if(yearEnd&&j<n)parts.push('<path d="M'+X(j)+' '+T+'V'+B+'" stroke="#d4e1da" stroke-dasharray="3 4"/>')
+ }
+ const ticks=[0];for(let j=interval;j<n;j+=interval)if(X(n)-X(j)>74)ticks.push(j);ticks.push(n);
+ for(const j of ticks){
+  const label=j?monthName(j).replace(' 20',' ’'):'Start';
+  parts.push('<text x="'+X(j)+'" y="235" text-anchor="'+(j===0?'start':j===n?'end':'middle')+'">'+label+'</text>')
+ }
+ parts.push('</g>');
+ const seen=new Map();
+ series.forEach((name,j)=>{
+  if(!visibleSeries[j])return;
+  const points=rows.map((v,k)=>X(k).toFixed(2)+','+Y(v[j]).toFixed(2)).join(' ');
+  let overlap=seen.get(points)||0;seen.set(points,overlap+1);
+  const dotted=overlap?' stroke-dasharray="3 13" stroke-dashoffset="'+(overlap*4)+'"':j===5?' stroke-dasharray="7 4"':'';
+  parts.push('<polyline fill="none" stroke="'+inks[j]+'" stroke-linejoin="round" stroke-width="'+(j===6?3.7:2.6)+'" points="'+points+'"'+dotted+'/>')
+  const radius=Math.max(.65,Math.min(2.55,(R-L)/n*.22));
+  const dots=rows.slice(1).map((v,i)=>'M'+(X(i+1)-radius).toFixed(2)+' '+Y(v[j]).toFixed(2)+'a'+radius+' '+radius+' 0 1 0 '+(radius*2)+' 0a'+radius+' '+radius+' 0 1 0 '+(-radius*2)+' 0').join(' ');
+  parts.push('<path class="monthlyPoints" d="'+dots+'" fill="'+inks[j]+'" stroke="white" stroke-width="'+(radius>1.7 ? .6:0)+'"/>');
+ });
+  parts.push('<g class="pointer"></g></svg>');return parts.join('')
+}
+function drawPlots(){
+ if(!plotData)return;
+ const bothScale=rangeFor(plotData.slice(0,2)),house=rangeFor([plotData[2]]);
+ for(let id=0;id<3;id++){
+  const plot=$('plot'+id),width=Math.max(250,Math.floor(plot.clientWidth||495));
+  plot.innerHTML=plotSVG(id,id===2?house:bothScale,width)
+ }
+ probe(atMonth)
+}
+const swatch=i=>'<i class="dot" style="background:'+inks[i]+'"></i>';
+function probe(month){
+ if(!plotData)return;
+ const n=plotData[0].length-1;atMonth=clamp(Math.round(month),1,n);
+ const caption=monthName(atMonth);
+ set('probeLabel',caption);set('tableMonth',caption);set('probeCount',atMonth+' / '+n+' months');
+ $('probeMonth').value=atMonth;$('probeMonth').setAttribute('aria-valuetext',caption);
+ const values=plotData.map(rows=>rows[atMonth]);
+ const displayed=monthView?values.map((a,j)=>a.map((v,i)=>v-plotData[j][atMonth-1][i])):values;
+ $('showBalance').setAttribute('aria-pressed',!monthView);$('showFlow').setAttribute('aria-pressed',monthView);
+ put('readRows',series.map((label,i)=>'<tr><td>'+swatch(i)+label+'</td>'+displayed.map(v=>'<td class="'+(v[i]<-.005?'negative':'')+'">'+dollars(v[i])+'</td>').join('')+'</tr>').join('')+'<tr><td>↳ HISA interest included</td>'+plotInterest.map(r=>'<td>'+dollars(r[atMonth]-(monthView?r[atMonth-1]:0))+'</td>').join('')+'</tr><tr class="result"><td>Net savings</td>'+displayed.map((v,j)=>'<td>'+money(monthView?sum(v.slice(0,5)):newDeposits(v,plotData[j][0]))+'</td>').join('')+'</tr>');
+ values.forEach((vals,id)=>{
+  const plot=$('plot'+id),{X,Y,T,B,w}=plotSizes[id],x=X(atMonth);
+  set('stamp'+id,caption+' · '+money(newDeposits(vals,plotData[id][0]))+' net saved');
+  const pointer=plot.querySelector('.pointer'),bubble=$('live'+id);
+  if(!pointer||!bubble)return;
+  pointer.innerHTML='<path d="M'+x+' '+T+'V'+B+'" stroke="#526862" stroke-dasharray="3 3"/>'+vals.map((v,j)=>visibleSeries[j]?'<circle fill="'+inks[j]+'" stroke="white" stroke-width="1.4" cx="'+x+'" cy="'+Y(v)+'" r="4.2"/>':'').join('');
+   bubble.innerHTML='<div class="monthTag">'+caption+' · balances</div>'+vals.map((v,j)=>visibleSeries[j]?'<button data-line="'+j+'" class="row" title="Hide this line"><span>'+swatch(j)+series[j]+'</span><b>'+dollars(v)+'</b></button>':'').join('');
+ })
+}
+function renderProjection(x,m){
+ const n=x.horizon;
+ if(n!==lastHorizon){atMonth=n;lastHorizon=n}
+ for(const id of ['includeMovePlot','includeMoveCard','includeMoveGoal'])$(id).checked=x.includeMove;
+ set('projectionMove',x.includeMove?dollars(sum(m.moving))+' deducted once in January 2027.':'Move-in costs excluded. Regular expenses are unchanged.');
+ $('horizon').value=n;$('probeMonth').max=n;
+ plotInterest=m.forecast.interest;plotPension=m.forecast.pension;
+ monthView=x.chartMonthly;
+ series.forEach((_,i)=>{$('series'+i).setAttribute('aria-pressed',visibleSeries[i]=!!(x.chartMask&(1<<i)))});
+ plotData=projection(x,m);
+ displayRules(x,m);
+ const gaps=m.forecast.rates.map((v,i)=>v<-.005?people[i]+' is short '+dollars(-v)+'/mo before savings':'').filter(Boolean);
+ const first=plotData[2][1][5];
+ set('plotNotice',(gaps.length?gaps.join('. ')+'.':'The house estimate includes the FHSA, extra house savings and money left. Each line is counted once.')+(x.includeMove&&first<-.005?' The first month has a household shortfall of '+dollars(-first)+'.':''));
+ $('plotNotice').className='note mt'+(gaps.length||first<-.005?' negative':'');
+ drawPlots()
+}
+function saveCurve(){
+ const csv=[['Month','Person',...series,'House deposits only','HISA interest included (pre-tax)','Employer match included','Retirement growth included'].join(',')];
+ for(let k=1;k<plotData[0].length;k++)for(let i=0;i<3;i++)csv.push([monthName(k),chartPeople[i],...[...plotData[i][k],plotData[i][k][4]-plotInterest[i][0]-plotData[i][0][4]-plotInterest[i][k],plotInterest[i][k],...plotPension[i][k]].map(n=>n.toFixed(2))].join(','));
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ a.href=url;a.download='Household-Monthly-Savings.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function contributionChoice(k,label){
+ const modes=['Start now','After my emergency fund fills','After both emergency funds fill','Pick a month','Off'];
+ return '<select class="retStart" data-key="when'+k+'" aria-label="'+label+' start">'+modes.map((v,j)=>'<option value="'+j+'">'+v+'</option>').join('')+'</select><label class="dateRow fine" id="dateBox'+k+'">First deposit<input id="date'+k+'" type="month" min="2027-01" max="2056-12" aria-label="'+label+' first deposit"></label>'
+}
+function fhEditor(k,which){
+ const key='plan'+which+k,desc='20'+which+' contribution',name=people[keys.indexOf(k)];
+ return '<label class="fhBlock" for="'+key+'">'+desc+'</label><div class="fhEdit"><span class="money">$<input id="'+key+'" type="number" inputmode="decimal" min="0" required step="any" data-key="'+key+'" aria-label="'+name+' · '+desc+'"></span><button type="button" id="auto'+which+k+'" aria-label="'+name+' · Use maximum for 20'+which+'">Maximum</button></div><div class="fhHint" id="hint'+which+k+'"></div>'
+}
+function bindFH(){
+ for(const k of keys)for(const which of ['27','28']){
+  const key='plan'+which+k,flag='custom'+which+k;
+   $('auto'+which+k).onclick=()=>{s[flag]=k==='A';s[key]=k==='A'?model(s).forecast.rooms[0][+which-27]:8000;render()};
+  const el=$(key);
+  el.oninput=()=>{if(!el.validity.valid)return;s[flag]=true;s[key]=+el.value;render()};
+  el.onblur=()=>{if(!el.validity.valid){if(el.value==='')s[flag]=false;el.value=s[key];render()}}
+ }
+}
+function updateFH(x,k,i,p){
+  const date=$('drawDate'+k),b=x['drawAt'+k]-1;
+  if(document.activeElement!==date)date.value=(2027+Math.floor(b/12))+'-'+String(b%12+1).padStart(2,'0');
+ for(const which of [27,28]){
+  const y=which-27,id=which+k,el=$('plan'+id),custom=x['custom'+id],room=p.rooms[i][y],target=p.targets[i][y],want=custom?x['plan'+id]:fhDefault(k,room);
+  if(document.activeElement!==el)el.value=num(want);
+  $('auto'+id).setAttribute('aria-pressed',target===room);
+  const funded=p.rows[i][12*(y+1)][0]-p.rows[i][12*y][0];
+  set('hint'+id,(want>room+.005?'Capped at '+money(room):money(room)+' room')+(funded<target-.005?' · '+money(target-funded)+' short':which===27?' · '+money(p.rooms[i][1])+' room in 2028':' · '+money(funded)+' projected'));
+  $('hint'+id).className='fhHint'+(want>room+.005||funded<target-.005?' negative':'')
+ }
+}
+function buildYears(){
+ const pick=$('planPick');
+ pick.innerHTML=Array.from({length:lastYear-firstYear+1},(_,i)=>'<option>'+(i+firstYear)+'</option>').join('');
+ const go=y=>{s.planYear=clamp(y,firstYear,lastYear);sync()};
+ pick.onchange=()=>go(+pick.value);
+ $('yrPrev').onclick=()=>go(s.planYear-1);
+ $('yrNext').onclick=()=>go(s.planYear+1);
+ $('inheritYear').onclick=()=>{
+  if(s.planYear===firstYear||!confirm('Reset '+s.planYear+' for both people? Regular settings will follow the previous year and FHSA targets will return to their defaults. Later edits stay in place.'))return;
+  const next={...s.yearPlans};delete next[s.planYear];s.yearPlans=next;
+  if(s.planYear===2028)s.custom28A=s.custom28B=false;
+  sync()
+ };
+ const percent=(key,label,name)=>'<label class="field">'+label+'<span class="money"><input type="number" inputmode="decimal" min="0" max="100" required step="any" data-key="'+key+'" id="'+key+'" aria-label="'+name+' · '+label+'">%</span></label>';
+ put('pensionSettings',both((k,i)=>'<article class="planBox"><h3>'+people[i]+'</h3><div class="fields">'+percent('retRate'+k,'Annual return',people[i])+
+ '<label class="field">Employer match<select data-key="matchOn'+k+'" aria-label="'+people[i]+' employer match"><option value="0">Off</option><option value="1">On</option></select></label></div>'+
+ '<div class="fields" id="matchBox'+k+'">'+percent('matchRate'+k,'Match per dollar',people[i])+percent('matchLimit'+k,'Eligible pay cap',people[i])+'</div><p class="fine mt" id="matchText'+k+'"></p></article>').join(''));
+ put('annualPeople',both((k,i)=>{
+  const name=people[i];
+  return '<article class="planBox annualBox"><div class="row heading"><h3>'+name+'</h3><span class="tag" id="available'+k+'"></span></div>'+
+   '<p class="fine" id="budgetYear'+k+'"></p><div class="fields">'+percent('hisa'+k,'Annual HISA rate',name)+
+   '<div><div class="fine">Interest this year</div><div class="annualTotal" id="earned'+k+'"></div></div></div>'+
+   '<div class="spread"><label class="field">When FHSA deposits fall<select data-key="autoSplit'+k+'" id="autoSplit'+k+'" aria-label="'+name+' · Lower FHSA deposits"><option value="0">Leave as money left</option><option value="1">Split across savings</option></select></label>'+
+   '<div id="sharesBox'+k+'"><div class="fields">'+percent('splitGen'+k,'General',name)+percent('splitRet'+k,'Retirement',name)+'</div><div class="annualTotal" id="splitHouse'+k+'"></div></div>'+
+   '<p class="fine" id="splitNote'+k+'"></p><p class="fine" id="splitActual'+k+'"></p><div class="table" id="splitTable'+k+'"></div></div></article>'
+ }).join(''));
+ for(const k of keys){
+  const el=$('late'+k),key='fhOverride'+k;
+  const clear=()=>{if(s.planYear<2029)return;const entry={...s.yearPlans[s.planYear]};delete entry[key];s.yearPlans={...s.yearPlans,[s.planYear]:entry};render()};
+  $('lateMax'+k).onclick=()=>{setSchedule({[key]:model(s).forecast.rooms[keys.indexOf(k)][s.planYear-firstYear]});render()};
+  el.oninput=()=>{if(s.planYear>2028&&el.validity.valid){setSchedule({[key]:+el.value});render()}};
+  el.onblur=()=>{if(el.value==='')clear();else if(!el.validity.valid)render()}
+ }
+}
+function updateYears(x,m){
+ const y=x.planYear,p=m.forecast,idx=y-firstYear,conf=m.periods[idx].conf;
+ const edited=Object.keys(x.yearPlans[y]||{}).length||y===2028&&(x.custom28A||x.custom28B);
+ $('planPick').value=y;$('yrPrev').disabled=!idx;$('yrNext').disabled=y===lastYear;
+ $('openingBox').hidden=!!idx;$('inheritYear').hidden=!idx||!edited;
+ set('yrStatus',idx?(edited?'Custom settings for '+y:'Using '+(y-1)+' settings'):'Starting plan · January 2027');
+ keys.forEach((k,i)=>{
+  const {entry:e,left,total}=yearResult(x,p,i,idx);
+  $('matchBox'+k).hidden=!conf['matchOn'+k];
+  set('matchText'+k,y+' · '+money(e.match)+' employer match + '+money(e.growth)+' growth · '+money(p.rows[i][12*(idx+1)][1])+' at year end.');
+  set('available'+k,money((total+left)/12)+'/mo available');
+  set('budgetYear'+k,y+' after expenses, cushion'+(!idx&&x.includeMove?' and moving costs':'')+' · '+money(total)+' in deposits · '+money(left)+' left.');
+  set('earned'+k,dollars(e.interest)+' before tax');
+  const gen=conf['splitGen'+k],ret=conf['splitRet'+k],h=Math.max(0,100-gen-ret);
+  for(const id of ['splitGen'+k,'splitRet'+k])if(document.activeElement!==$(id))$(id).value=num(conf[id]);
+  const on=conf['autoSplit'+k];
+  $('sharesBox'+k).hidden=!on;
+  set('splitHouse'+k,'Extra house savings · '+num(h)+'%');
+  const next=idx?e:p.ledger[i][1],amount=next.gap;
+  set('splitNote'+k,(idx?y:'2028 preview')+' · '+(amount>.005?money(amount)+' lower FHSA target than the prior high of '+money(next.peak)+'.':'No reduction from prior deposits.'));
+  const show=next.target>.005,preview=idx?conf:m.periods[1].conf;
+  set('splitActual'+k,show?money(next.allocated)+' of '+money(next.target)+' funded after regular deposits.'+(idx?'':' Select 2028 to adjust this split.'):'');
+  const shareG=preview['splitGen'+k],shareR=preview['splitRet'+k];
+  $('splitTable'+k).hidden=!show;
+  put('splitTable'+k,show?'<table class="compact"><thead><tr><th>Annual split</th><th>Target</th><th>Funded</th></tr></thead><tbody>'+[['General',shareG,4],['Retirement',shareR,2],['Extra house',Math.max(0,100-shareG-shareR),1]].map(([name,pct,j])=>'<tr><td>'+name+'</td><td>'+money(pct*next.target/100)+'</td><td>'+dollars(next.bonus[j])+'</td></tr>').join('')+'</tbody></table>':'');
+  $('historical'+k).hidden=idx>1;
+  $('lateBox'+k).hidden=idx<2;
+  if(idx>=2){
+   const value=x.yearPlans[y]?.['fhOverride'+k],el=$('late'+k);
+   set('lateTitle'+k,y+' contribution');
+   if(document.activeElement!==el)el.value=num(value??fhDefault(k,p.rooms[i][idx]));
+   $('lateMax'+k).setAttribute('aria-pressed',p.targets[i][idx]===p.rooms[i][idx]);
+   set('lateHint'+k,money(p.rooms[i][idx])+' available · '+money(p.targets[i][idx])+' planned')
+  }
+ })
+}
+function buildRules(){
+ const entry=(k,title,name)=>field(k,title).replace('<input','<input id="'+k+'" aria-label="'+name+' · '+title+'"');
+ put('openingBalances',both((k,i)=>'<div><div class="personName">'+people[i]+'</div><div class="fields">'+entry('market'+k,'FHSA balance',people[i])+entry('startEF'+k,'Emergency fund',people[i])+entry('startHome'+k,'Extra house (HISA)',people[i])+entry('startGen'+k,'General savings',people[i])+entry('startRet'+k,'Retirement',people[i])+'</div></div>').join(''));
+ put('savingRules',both((k,i)=>'<article class="planBox"><div class="row heading"><h3>'+people[i]+'</h3><span class="tag" id="fhTarget'+k+'"></span></div>'+
+  '<div class="fields">'+entry('opened'+k,'Contributed through 2026',people[i])+entry('carry'+k,'Room carried into 2027',people[i])+'</div>'+
+  '<div id="historical'+k+'"><div class="mt">'+fhEditor(k,'27')+'</div><div class="mt">'+fhEditor(k,'28')+'</div></div>'+
+  '<div class="mt" id="lateBox'+k+'"><label class="fhBlock" for="late'+k+'" id="lateTitle'+k+'"></label><div class="fhEdit"><span class="money">$<input id="late'+k+'" type="number" min="0" max="16000" required step="any" aria-label="'+people[i]+' annual FHSA target"></span><button id="lateMax'+k+'">Maximum</button></div><div class="fhHint" id="lateHint'+k+'"></div></div>'+
+  '<p class="fine mt" id="roomEnd'+k+'"></p></article>').join(''));
+ put('drawRules',both((k,i)=>'<article class="planBox"><h3>'+people[i]+'</h3><div class="fields">'+entry('draw'+k,'Amount',people[i])+
+  '<label class="field">Month<input type="month" min="2027-01" max="2056-12" id="drawDate'+k+'" aria-label="'+people[i]+' withdrawal month"></label></div><p class="fine" id="drawMsg'+k+'"></p></article>').join(''));
+ keys.forEach(k=>{
+  const el=$('drawDate'+k);
+  el.onchange=()=>{
+   const [yr,mo]=el.value.split('-').map(Number),t=(yr-2027)*12+mo;
+   if(Number.isInteger(t)&&t>=1&&t<=360&&mo>=1&&mo<=12)s['drawAt'+k]=t;
+   el.blur?.();render()
+  }
+ })
+}
+function capTime(t){
+ return t===0?'Already full · 0 months':t===null?'Not full within 30 years':t+(t===1?' month':' months')+' · '+monthName(t)
+}
+const depositKeys=keys.flatMap(k=>[k,'Home'+k]);
+function bindContributionDates(){
+ depositKeys.forEach(k=>{
+  const el=$('date'+k);
+  el.onchange=()=>{
+   const [y,mo]=el.value.split('-').map(Number),t=(y-2027)*12+mo;
+   if(Number.isInteger(t)&&t>=1&&t<=360&&mo>=1&&mo<=12)setPlanField('begin'+k,t);
+   render()
+  }
+ })
+}
+function displayRules(x,m){
+ const p=m.forecast,idx=x.planYear-firstYear,conf=m.periods[idx].conf;
+ updateYears(x,m);
+ keys.forEach((k,i)=>{
+  updateFH(x,k,i,p);
+  const {entry,from,end:y}=yearResult(x,p,i,idx),t=p.full[i],target=p.targets[i][idx],added=y[0]-from[0],used=x['opened'+k]+y[0]-fhStart(x,k);
+  const custom=idx<2?x['custom'+(27+idx)+k]:x.yearPlans[x.planYear]?.['fhOverride'+k]!==undefined;
+  const paused=from[2]>=EF-.005&&!entry.draw;
+  const taken=p.drawn[i],refill=p.refilled[i];
+  let drawText=!x['draw'+k]?'No withdrawal planned.':money(taken)+' withdrawn in '+monthName(x['drawAt'+k])+'.';
+  if(taken<x['draw'+k]-.005)drawText+=' Limited to available funds.';
+  if(taken>0)drawText+=refill===null?' Not refilled within 30 years.':' Full again in '+monthName(refill)+'.';
+  set('drawMsg'+k,drawText);
+  set('fundDate'+k,capTime(t)+(taken&&t!==null&&t<x['drawAt'+k]?(refill?' · Refilled '+monthName(refill):' · Refill pending'):''));
+  set('fhMode'+k,custom?'Chosen target':k==='A'?'Annual plan':'Maximum');
+  set('fhAmount'+k,money(target)+' in '+x.planYear);
+  set('fhFull'+k,'$40,000 limit · '+capTime(p.fhFull[i]));
+  set('fhYear'+k,target<.005?(custom?'No deposits planned':'No remaining room'):added<target-.005?money(target-added)+' short in '+x.planYear:idx?'Target funded':'2027 target · '+capTime(p.annualFull[i]));
+  $('fhYear'+k).className=added<target-.005?'fhHint negative':'fhHint';
+  set('efStatus'+k,paused?'Paused while full':entry.draw?'Refill rate':'Monthly plan');
+  $('emergencyCell'+k).className=paused?'idleEF':'';
+  for(const id of [k,'Home'+k]){
+   $('dateBox'+id).hidden=conf['when'+id]!==3;
+   const b=conf['begin'+id]-1;$('date'+id).value=(2027+Math.floor(b/12))+'-'+String(b%12+1).padStart(2,'0')
+  }
+  const mode=conf['whenHome'+k],first=entry.firstHome||(!idx?p.firstHome[i]:null);
+  const trigger=mode===1?t:mode===2?(p.full.includes(null)?null:Math.max(...p.full)):0;
+  set('homeStart'+k,mode===4?'Regular deposits off':trigger===null?'Waiting for emergency savings':!m.periods[idx].raw[i][1]?'Regular deposits eligible from '+monthName(mode===3?conf['beginHome'+k]:trigger+1):first?'Regular deposit · '+monthName(first):'No regular deposit this year');
+  set('fhTarget'+k,money(p.rooms[i][idx])+' room in '+x.planYear);
+  set('roomEnd'+k,'December '+x.planYear+' · '+money(y[0])+' balance · '+money(Math.max(0,40000-used))+' lifetime room left');
+ });
+
+ const annual=[];
+ for(let j=12;j<=x.horizon;j+=12){
+  const end=p.rows[2][j],begin=p.rows[2][j-12];
+  const vals=[0,2,1,3,4,5].map(i=>end[i]-begin[i]);
+  const interest=p.interest[2][j]-p.interest[2][j-12];vals[4]-=interest;vals.splice(5,0,interest);
+  const target=sum(p.targets.map(a=>a[j/12-1])),short=target-vals[0];
+  annual.push('<tr><td>'+(2026+j/12)+'</td><td>'+money(target)+'</td>'+vals.map((v,idx)=>'<td'+(!idx&&short>.005?' class="negative"':'')+'>'+money(v)+(!idx&&short>.005?'<br><small>'+money(short)+' short</small>':'')+'</td>').join('')+'<td><b>'+money(x.bank+houseFunds(end))+'</b></td></tr>')
+ }
+ put('yearFlows',annual.join(''));
+}
+let monthView=false;
+function setupProjection(){
+ buildRules();
+ $('showBalance').onclick=()=>{s.chartMonthly=monthView=false;persist();probe(atMonth)};
+ $('showFlow').onclick=()=>{s.chartMonthly=monthView=true;persist();probe(atMonth)};
+ put('seriesKey',series.map((label,i)=>'<button id="series'+i+'" aria-pressed="true">'+swatch(i)+label+'</button>').join('')+'<button id="showAll">Show all</button>');
+ function adjust(){s.chartMask=visibleSeries.reduce((n,on,j)=>n+(on?1<<j:0),0);persist();series.forEach((_,i)=>$('series'+i).setAttribute('aria-pressed',visibleSeries[i]));drawPlots()}
+ series.forEach((_,i)=>$('series'+i).onclick=()=>{visibleSeries[i]=!visibleSeries[i];adjust()});
+ $('showAll').onclick=()=>{visibleSeries.fill(true);adjust()};
+ for(const id of ['includeMovePlot','includeMoveCard','includeMoveGoal'])$(id).onchange=()=>{s.includeMove=$(id).checked;render()};
+ $('horizon').onchange=()=>{s.horizon=+$('horizon').value;render()};
+ $('probeMonth').oninput=()=>{hoverPlot=-1;probe(+$('probeMonth').value)};
+ $('exportCurve').onclick=saveCurve;
+ for(let i=0;i<3;i++){
+  const el=$('plot'+i);
+  $('live'+i).onclick=ev=>{const b=ev.target.closest('[data-line]');if(b){visibleSeries[+b.dataset.line]=false;adjust()}};
+  function hover(ev){if(!plotData)return;const box=el.getBoundingClientRect(),p=plotSizes[i];if(!box.width)return;
+   hoverPlot=i;probe(((ev.clientX-box.left)*p.w/box.width-p.L)/(p.R-p.L)*(plotData[i].length-1))
+  }
+  el.onpointermove=el.onpointerdown=el.onclick=hover;
+  el.onpointerleave=()=>{hoverPlot=-1;probe(atMonth)}
+ }
+ window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(drawPlots)})
+}
+
+function setupPower(){
+
+ setupProjection();
+
+
+ put('overlapFields',plainField('overlapA','Person A · months of overlap')+plainField('overlapB','Person B · months of overlap')+field('move','Other moving costs · total'));
+}
+function energyDisplay(x,m){
+  $('waterIncluded').checked=x.waterIncluded;
+  const e=m.energy;
+  set('usageFoot','At 21.5°C while home and 21°C in the bedrooms overnight, the model estimates '+money(e.estimate[2])+'/mo in November–February and '+money(e.estimate[0])+'/mo the rest of the year. The three annual averages vary heat loss by ±25%.');
+ document.querySelectorAll('[data-key]').forEach(el=>{
+  const k=el.dataset.key;
+  if(k==='tankKwh'){el.disabled=!x.tank;return}
+  if(!/^(water|power)[012]$/.test(k))return;
+  el.disabled=k.startsWith('water')&&x.waterIncluded;
+  if(el.disabled)el.value=+m.billParts[+k.slice(-1)][k.startsWith('water')?2:1].toFixed(2);
+  else if(document.activeElement!==el)el.value=x[k]
+ });
+}
+const base={...options4,payA:80000,payB:65000,rent:2600,insurance:30,other:0,spendA:1050,spendB:950,common:0,cut:0,oldA:1250,oldB:1150,oldWifi:40,oldOther:0,move:0,bufferA:250,bufferB:250,goal:100000,bank:0,split:'half',share:50,scenario:1,yearly:false,after:true,example:true,goalEdited:false,wifi0:75,wifi1:95,wifi2:115,power0:60,power1:100,power2:200,water0:30,water1:45,water2:65};
+for(const k of keys)for(const a of accounts){base[a+k]=a==='fhsa'?8000:a==='emergency'?(k==='A'?600:400):0;base[a+k+'Unit']=a==='fhsa'?'yr':'mo'}
+const starters=[
+ ['Loft baseline',{...base}],
+ ['Balanced savings',{...base,split:'custom',share:58,homeA:0,homeB:0,retireAUnit:'pc',retireBUnit:'pc',retireA:5,retireB:5,emergencyA:350,emergencyB:225,generalA:50,generalB:25}],
+ ['High utilities',{...base,scenario:2}],
+ ['Equal salaries',{...base,payA:60000,payB:60000,emergencyA:500,emergencyB:500,split:'half'}]
+];
+function progressive(t,bands){
+ let total=0;for(let [low,rate] of bands)total+=Math.max(0,t-low)*rate;return total;
+}
+// Rate increments apply only to income above each threshold.
+function payroll(g,d=0){
+ const base=Math.max(0,Math.min(76700,g)-3500),cpp=base*.0475,extra=base*.01+Math.max(0,Math.min(g,87400)-76700)*.04,ei=Math.min(g,70800)*.0164;
+ const t=Math.max(0,g-extra-d),bpa=16879-1665*Math.max(0,Math.min(1,(t-186157)/(265203-186157)));
+ const fed=Math.max(0,progressive(t,[[0,.14],[60044,.065],[120088,.055],[186157,.03],[265203,.04]])-.14*(bpa+Math.min(1540,g)+cpp+ei));
+ const bc=Math.max(0,progressive(t,[[0,.056],[50363,.021],[100728,.028],[115648,.0179],[140430,.0241],[190405,.021],[265545,.037]])-.056*(13216+cpp+ei)-Math.max(0,690-.0356*Math.max(0,t-25570)));
+ return {gross:g,fed,bc,cpp:cpp+extra,ei,net:g-cpp-extra-ei-fed-bc};
+}
+function net(g,d=0){return payroll(g,d).net}
+function gross(monthly){
+ if(monthly<=0)return 0;
+ const annual=monthly*12;
+ let lo=0,hi=Math.ceil(annual*3+1);
+ while(hi-lo>1){const mid=Math.floor((hi+lo)/2);if(net(mid)+1e-7<annual)lo=mid;else hi=mid}
+ return hi
+}
+const sum=a=>a.reduce((x,y)=>x+y,0),both=fn=>keys.map(fn),bucketKeys=keys.flatMap(k=>accounts.map(a=>a+k));
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n)), limit=(k,x)=>k==='share'||['pc','pg'].includes(x[k+'Unit'])?100:k==='scenario'?2:caps[k]??99999999;
+const storage='loftPlan.budget.v3';
+Object.assign(base,powerDefaults(base));for(const [,v] of starters)Object.assign(v,powerDefaults(v));
+function clean(o){
+ if(!o||typeof o!=='object')throw Error('Invalid plan');
+ // Legacy presets included existing FHSA balances in the single house balance.
+ if(!('openedB' in o)){
+  const openedA=Math.max(0,40000-(o.roomA??40000)),openedB=Math.max(16000,40000-(o.roomB??40000));
+  o={...o,openedA,openedB,carryB:0,bank:Math.max(0,o.bank-openedA-openedB)};
+ }
+ if(!('simpleSavings' in o)){
+  // Previous plans diverted part of extra house savings to the emergency fund.
+  // Show the same initial schedule directly in the two editable rows.
+  o={...o,openedA:0,carryA:0};
+  for(const k of keys){
+   const h='home'+k,e='emergency'+k,share=clamp(o['divert'+k]??100,0,100)/100;
+   if(!share||!o[h]||o['startEF'+k]>=EF)continue;
+   const u=o[h+'Unit'],v=o[e+'Unit'],part=o[h]*share;
+   if((!o[e]||u===v)&&o[e]+part<=((u==='pc'||u==='pg')?100:99999999)){
+    o[e+'Unit']=u;o[e]+=part
+   }else{
+    const grossPay=o['pay'+k],convert=(n,unit)=>monthly(n,unit,net(grossPay)/12,grossPay/12);
+    o[e]=convert(o[e],v)+convert(part,u);o[e+'Unit']='mo'
+   }
+   o[h]-=part;
+  }
+ }
+ if(!('janOpening' in o)){
+  o={...o,marketA:o.customValueA?o.marketA:0,marketB:o.customValueB?o.marketB:16000,openedA:0,openedB:16000,carryA:8000,carryB:0,startEFB:10000,
+   custom27A:false,custom27B:false,custom28A:false,custom28B:false,plan27A:16000,plan27B:8000,plan28A:8000,plan28B:8000,customValueA:false,customValueB:false};
+ }
+  // Preserve existing non-zero house deposits that started immediately.
+  if(!('whenHomeA' in o))o={...o,whenHomeA:o.homeA>0?0:1,whenHomeB:o.homeB>0?0:1};
+  if(!o.version15){
+   const old={...o};o={...o,...heatDefaults,loss:75,estimate:false};
+   const pow=powerDefaults({...options4,...o});
+   [60,100,200].forEach((d,i)=>{if(old.estimate||old['power'+i]===d)o['power'+i]=pow['power'+i]});
+   if(!o.custom27A)o.plan27A=8000
+  }
+  o={...options4,...o};const res={};for(let [k,v] of Object.entries(base)){
+  let x=o[k];if(/^(when(?:Home)?|begin(?:Home)?|drawAt)[AB]$/.test(k)&&(!Number.isInteger(x)||!k.startsWith('when')&&x<1))throw Error('Invalid savings rule');if(typeof x!==typeof v||typeof x==='number'&&(!Number.isFinite(x)||x<0||x>limit(k,o))||['scenario','who','powerPeriod'].includes(k)&&!Number.isInteger(x)||k==='split'&&!['half','net','custom'].includes(x)||k.endsWith('Unit')&&!['mo','yr','pc','pg'].includes(x))throw Error('Invalid field '+k);
+  res[k]=x
+ }if(!Number.isInteger(res.chartMask)||res.horizon<12||res.horizon>120||res.horizon%12!==0||!validSchedule(res)||Object.keys(timeNames).some(k=>res[k]%15!==0)||Object.keys(tempLabels).some(k=>res[k]<tempRange[k][0]||res[k]>tempRange[k][1]||res[k]*2%1))throw Error('Invalid time or temperature');
+ validateYears(o,res);
+ return res
+}
+function restore(){
+ try{let raw=localStorage.getItem(storage);if(raw){const stored=JSON.parse(raw);if(stored.horizon===60&&stored.includeMove===undefined)stored.horizon=24;return clean(stored)}
+ const prior=localStorage.getItem('loftPlan.budget.v2');
+ if(prior){const x=clean(JSON.parse(prior));if(x.split==='net'){x.split='half';x.share=50}return x}
+ let old=JSON.parse(localStorage.getItem('loftPlan.v1'));if(!old)return {...base};
+ let x={...base};for(let k of ['payA','payB','rent','spendA','spendB','common','cut','oldA','oldB','oldWifi','oldOther','move','insurance','other','fhsaA','fhsaB','goal','bank','yearly','goalEdited'])x[k]=old[k]??base[k];
+ x.wifi1=old.wifi;x.power1=old.hydro;x.power2=old.cold;x.water1=old.water;x.homeA=x.homeB=old.extra/2;x.bufferA=x.bufferB=old.buffer/2;x.example=!old.custom;return clean(x)
+ }catch{return {...base}}
+}
+let s=restore();
+const grouped=new Intl.NumberFormat('en-CA',{maximumFractionDigits:8});
+function formatInputs(){
+ for(const el of document.querySelectorAll('input[type="number"],input[data-grouped]')){
+  if(!el.dataset.grouped){
+   el.dataset.grouped='1';
+   el.addEventListener('focus',()=>{
+    if(el.type==='text'){const raw=el.value.replaceAll(',','');el.type='number';el.value=raw}
+    el.select()
+   });
+   el.addEventListener('blur',()=>queueMicrotask(formatInputs));
+   el.addEventListener('paste',e=>{
+    const raw=e.clipboardData?.getData('text')?.trim();
+    if(raw&&/^\$?\d{1,3}(,\d{3})+(\.\d+)?$/.test(raw)){e.preventDefault();el.value=raw.replace(/[$,]/g,'');el.dispatchEvent(new Event('input',{bubbles:true}))}
+   })
+  }
+  if(document.activeElement===el||!el.value||!el.validity.valid)continue;
+  const v=Number(el.value.replaceAll(',',''));
+  if(Number.isFinite(v)&&v>=1000){el.type='text';el.value=grouped.format(v)}
+ }
+}
+function persist(){
+ try{localStorage.setItem(storage,JSON.stringify(s));set('saved','✓ Saved in this browser')}catch{set('saved','Session only');set('foot','Autosave unavailable. Save a JSON file before closing this page.')}
+}
+function monthly(v,u,take,grossPay){return u==='yr'?v/12:u==='pc'?v*take/100:u==='pg'?v*grossPay/100:v}
+function model(x){
+ const tax=both(k=>payroll(x['pay'+k])),pay=tax.map(t=>t.net/12),netTotal=sum(pay);
+ const split=x.split==='half'? .5 :x.split==='custom'?x.share/100:netTotal?pay[0]/netTotal:.5,shares=[split,1-split];
+ const energy=electricity(x),billParts=cases.map((_,i)=>billsFor(x,i,energy)),bills=billParts.map(sum),utilities=bills[x.scenario],extras=utilities+x.insurance+x.other,housing=x.rent+extras;
+ const today=both((k,i)=>[i?x.oldWifi:x.oldWifiA,x['oldPower'+k],x['oldWater'+k]]);
+ const priorRent=x.oldA+x.oldB,priorBills=sum(today.map(sum))+x.oldOther+x.oldInsurance,living=sum(both(k=>spendingTotal(x,k)))+x.common,cut=Math.min(living,x.cut);
+ const costs=both((k,i)=>spendingTotal(x,k)+x.common*shares[i]),personal=costs.map(c=>living?c*(1-cut/living):0);
+ const rent=shares.map(r=>r*x.rent),other=shares.map(r=>r*extras),spending=personal.map((v,i)=>v+x["car"+keys[i]]+rent[i]+other[i]);
+ const now=priorRent+priorBills+living+x.carA+x.carB,loft=sum(spending),delta=loft-now;
+ const raw=both((k,i)=>accounts.map(a=>a==="fhsa"?fhTarget(x,k,27,max2027(x,k))/12:monthly(x[a+k],x[a+k+'Unit'],pay[i],tax[i].gross/12)));
+ const cushion=both(k=>x['buffer'+k]);
+ const overlap=both(k=>x["old"+k]*x["overlap"+k]),moving=shares.map((r,i)=>overlap[i]+x.move*r);
+ const priorCost=both((k,i)=>x['old'+k]+sum(today[i])+(x.oldOther+x.oldInsurance)/2+costs[i]+x["car"+k]);
+ const m={today,costs,periods:calcYears(x,pay,tax),energy,overlap,moving,billParts,tax,pay,netTotal,shares,bills,utilities,extras,housing,priorRent,priorBills,living,cut,personal,rent,other,spending,now,loft,delta,raw,cushion,priorCost};
+ m.forecast=forecast(x,m);
+ m.stay=forecast(x,m,true);
+ const routine=forecast(x,m,false,12,true);
+ const saved=both((k,i)=>[0,4,1,2,3].map(j=>(routine.rows[i][12][j]-routine.rows[i][0][j]-(j===4?routine.interest[i][12]:j===1?sum(routine.pension[i][12]):0)+(j===2?routine.drawn[i]:0))/12));
+ const totals=saved.map(sum),left=routine.rows.slice(0,2).map(r=>r[12][5]/12);
+ const need=both((k,i)=>{
+  const [regular,extra,retire,emerg,general]=raw[i],ready=both(id=>x['startEF'+id]===EF);
+  const active=depositsActive(x,k,i,1,ready),houseActive=depositsActive(x,'Home'+k,i,1,ready);
+   const gap=Math.min(EF,EF-x['startEF'+k]+(x['drawAt'+k]===1?x['draw'+k]:0));
+   return spending[i]+cushion[i]+ (houseActive?extra:0)+Math.min(emerg,gap)+general+regular+(active?retire:0)
+ });
+ const goal=need.map(gross),benefit=tax.map((t,i)=>net(t.gross,m.forecast.rows[i][12][0]-fhStart(x,keys[i]))-t.net);
+ const home=sum(saved.map(row=>row[0]+row[1]));
+ return Object.assign(m,{saved,totals,need,left,goal,benefit,home,capacity:home})
+}
+function field(k,label){
+ return '<label class="field">'+label+'<span class="money">$<input type="number" required min="0" max="99999999" step="any" inputmode="decimal" data-key="'+k+'"></span></label>'
+}
+const fields=(id,arr)=>put(id,arr.map(([k,l])=>field(k,l)).join(''));
+function build(){
+ setupPower();
+ fields('income',[['payA','Person A’s gross salary / year'],['payB','Person B’s gross salary / year']]);
+ put('customBox',field('share','Person A’s share (%)').replace('>$<input','><input').replace('99999999','100'));
+ fields('burn',[['rent','Loft rent'],['insurance','Tenant insurance'],['spendA','Person A · Other personal spending'],['spendB','Person B · Other personal spending'],['carA','Person A’s car insurance / mo'],['carB','Person B’s car insurance / mo'],['other','Parking & other housing'],['common','Other shared spending'],['cut','Spending reduction at loft']]);
+ fields('items',spendingFields.slice(2));
+ fields('current',[['oldA','Person A’s rent'],['oldB','Person B’s rent'],['oldPowerA','Person A · Electricity'],['oldPowerB','Person B · Electricity'],['oldWaterA','Person A · Water'],['oldWaterB','Person B · Water'],['oldWifiA','Person A · Wi-Fi'],['oldWifi','Person B · Wi-Fi'],['oldInsurance','Tenant insurance · shared equally'],['oldOther','Other housing · shared equally']]);
+ fields('reserves',[['bufferA','Person A’s cushion / mo'],['bufferB','Person B’s cushion / mo']]);
+ fields('goalFields',[['goal','Down payment goal'],['bank','Other savings for the house']]);
+ put('usage','<span>Bill / mo</span>'+cases.map((name,i)=>'<button data-case="'+i+'">'+name+'</button>').join('')+billKeys.map((k,j)=>'<span>'+billNames[j]+'</span>'+cases.map((name,i)=>field(k+i,'').replace('<input','<input aria-label="'+billNames[j]+' '+name+'"')).join('')).join('')+'<span>Utilities</span>'+cases.map((_,i)=>'<b id="bill'+i+'"></b>').join('')+'<span>Jan. balance</span>'+cases.map((_,i)=>'<b id="margin'+i+'"></b>').join(''));
+ const pos=i=>' style="--linepos:'+(2*i+1)+';--entrypos:'+(2*i+2)+'"';
+ let a=['Account','Person A','Person B','Combined'].map((l,i)=>'<div class="col" id="col'+i+'">'+l+'</div>').join('');
+ const order=[0,3,2,4,1];
+ order.forEach((j,idx)=>{const name=accounts[j];
+  const sub=j===0?'First priority':j===3?'$10,000 each':j===1?'High-interest savings account (HISA)':j===4?'Purchases & vacations · excluded from house':'';
+  a+='<div class="bucket"'+pos(idx)+'><i class="dot" style="background:'+colours[j]+'"></i><span>'+labels[j]+(sub?'<span class="capNote">'+sub+'</span>':'')+'</span></div>';
+  keys.forEach((k,i)=>{let key=name+k,label=people[i]+' '+labels[j];
+   if(j===0){a+='<div'+pos(idx)+'><span class="mobile" style="display:none">'+people[i]+'</span><b class="maxTitle" id="fhMode'+k+'"></b><span class="maxAmt" id="fhAmount'+k+'"></span><div class="conversion" id="out'+key+'"></div><div id="fhYear'+k+'"></div><span class="capDate" id="fhFull'+k+'"></span></div>';return}
+  a+='<div'+(j===3?' id="emergencyCell'+k+'"':'')+pos(idx)+'><span class="mobile" style="display:none">'+people[i]+'</span>'+(j===3?'<span class="capNote" id="efStatus'+k+'"></span>':'')+'<div class="amount"><span class="money"><span id="symbol'+key+'"></span><input required min="0" type="number" step="any" inputmode="decimal" data-key="'+key+'" aria-label="'+label+'"></span><select aria-label="'+label+' units" data-unit="'+key+'"><option value="mo">$ / mo</option><option value="yr">$ / yr</option><option value="pc">% of net</option><option value="pg">% of gross</option></select></div>'+(j===1||j===2?contributionChoice(j===1?'Home'+k:k,label):'')+'<div class="conversion" id="out'+key+'"></div>'+(j===1?'<span class="capDate" id="homeStart'+k+'"></span>':j===3?'<span class="capDate" id="fundDate'+k+'"></span>':'')+'</div>'});
+  a+='<div'+pos(idx)+' id="sum'+j+'"></div>';
+ });
+ const balanceRow=['After funded deposits → house','Person A','Person B','Combined'].map((label,i)=>'<div class="leftover"'+pos(6)+'>'+(i===1||i===2?'<span class="mobile" style="display:none">'+label+'</span>':'')+(i?'<span id="unspent'+i+'"></span>':label)+'</div>').join('');
+ put('allocation',a+['Total','Person A','Person B','Combined'].map((_,i)=>'<div class="last"'+pos(5)+' id="total'+i+'"></div>').join('')+balanceRow);
+ bindContributionDates();
+}
+const num=v=>Number(v.toFixed(4));
+function sync(){
+ const edit=yearSettings(s,s.planYear);
+
+ for(let el of document.querySelectorAll('[data-key]')){let k=el.dataset.key;el.value=typeof edit[k]==='number'?num(edit[k]):edit[k];if(el.tagName==='INPUT')el.max=limit(k,edit)}
+ for(let el of document.querySelectorAll('[data-unit]'))el.value=edit[el.dataset.unit+'Unit'];
+ render()
+}
+function changeUnit(k,u){
+ const edit=yearSettings(s,s.planYear);
+ const old=edit[k+'Unit'],g=edit['pay'+k.at(-1)],take=net(g)/12,v=monthly(edit[k],old,take,g/12);
+ if(old===u)return;
+ const isPct=mode=>mode==='pc'||mode==='pg';
+ if(!g&&(isPct(u)||isPct(old))&&edit[k]){alert('Enter a positive salary before converting this amount.');sync();return}
+ const denom=u==='pg'?g/12:take;
+ let amount=isPct(u)?(denom?v/denom*100:0):u==='yr'?v*12:v;
+ if(amount>(isPct(u)?100:99999999)+1e-7){alert('Reduce the amount before switching units.');sync();return}
+ setSchedule({[k+'Unit']:u,[k]:Math.min(amount,isPct(u)?100:99999999)});sync()
+}
+function shareForBalance(m=model(s)){
+ const shared=m.housing+(m.living?s.common*(1-m.cut/m.living):0);
+ if(shared<=0)return null;
+ const margin=m.pay.map((v,i)=>v-m.need[i]);
+ return clamp(m.shares[0]+(margin[0]-margin[1])/(2*shared),0,1)
+}
+function render(){
+ const m=model(s);
+ const {tax,pay,netTotal,shares,bills,utilities,extras,housing,priorRent,priorBills,living,cut,personal,rent,other,spending,now,loft,delta,raw,saved,totals,cushion,need,left,goal,benefit,home,capacity,moving,overlap}=m;
+ const y=s.yearly,f=y?12:1,F=n=>money(n*f),per=y?'/yr':'/mo',period=y?'Yearly':'Monthly',all=sum(left),combined=(s.payA+s.payB)/12,ok=all>=-.005,individual=left.every(v=>v>=-.005);
+ const press=(id,v)=>$(id).setAttribute('aria-pressed',v);
+ for(const v of views){press(v+'G',!s[v]);press(v+'N',s[v])}
+ for(let j=0;j<3;j++)press('who'+j,j===s.who);
+ const denominator=(view,i=2)=>i===2?(s[view]?netTotal:combined):(s[view]?pay[i]:tax[i].gross/12);
+ const basisName=view=>s[view]?'net':'gross';
+ const percentOf=(a,view,i=2)=>denominator(view,i)?pct(a/denominator(view,i)):'—';
+ press('net',s.after);press('gross',!s.after);press('month',!y);press('year',y);
+ function show(id,n,cls=''){set(id,F(n));$(id).className=cls+' '+(n<-.005?'negative':'positive')}
+ const misses=both((k,i)=>need[i]-pay[i]);
+ const planned=-sum(misses);
+ set('balanceTitle','January 2027 after planned deposits');
+ put('balance',F(planned)+'<small>'+per+'</small>');$('balance').className=planned<-.005?'big negative':'big';
+ set('balanceSub','Before moving · '+misses.map((v,i)=>people[i]+' '+F(-v)+per).join(' · '));
+ set('payLabel',s.summary?'Household take-home':'Household gross pay');put('combined',F(s.summary?netTotal:combined)+'<small>'+per+'</small>');set('altPay',F(s.summary?combined:netTotal)+(s.summary?' gross':' after tax')+' '+per);
+ set('example',s.example?'Example salaries. Enter actual amounts above.':'Gross salaries are annual. Each person is taxed separately.');
+ put('payPair',tax.map((t,i)=>'<div><span class="fine">'+people[i]+' · '+(s.after?'net':'gross')+' '+per+'</span><strong>'+F(t[s.after?'net':'gross']/12)+'</strong><span class="fine">'+F(t[s.after?'gross':'net']/12)+(s.after?' gross':' net')+'</span><div class="'+(misses[i]>.005?'negative':'positive')+'">'+dollars(-misses[i])+'/mo · January plan</div></div>').join(''));
+ set('taxPeriod',period);set('flowPeriod',(y?'2027':'Avg. month')+' · CAD');
+ const row=(name,vals,style='')=>'<tr class="'+style+'"><td>'+name+'</td>'+[...vals,sum(vals)].map(v=>'<td'+(v<-.005?' class="negative"':'')+'>'+(name==='January after planned deposits'?dollars(v*f):F(v))+'</td>').join('')+'</tr>';
+ put('taxRows',['gross','fed','bc','cpp','ei','net'].map((k,i)=>row(['Gross salary','Federal tax','BC tax','CPP & CPP2','EI','Take-home pay'][i],tax.map(t=>t[k]/12),i===5?'result':'')).join(''));
+ $('customBox').hidden=s.split!=='custom';
+ const ratio=$('ratio'),shared=housing+(living?s.common*(1-cut/living):0),yourPercent=Math.round(shares[0]*10000)/100;
+ const yours=yourPercent+'%',theirs=(Math.round((100-yourPercent)*100)/100)+'%';
+ ratio.value=Math.round(yourPercent);ratio.style.setProperty('--pct',yours);
+ ratio.setAttribute('aria-valuetext','Person A '+yours+', Person B '+theirs);
+ set('yourPct',yours);set('theirPct',theirs);
+ set('yourCost',F(shared*shares[0])+per);set('theirCost',F(shared*shares[1])+per);
+ set('share','Drag right to increase Person A’s share of housing and shared spending.'+(s.split==='net'&&!netTotal?' With no income, each pays half.':''));
+ set('costTitle',period+' expenses');
+ set('carNote','Annual car insurance · Person A '+money(12*s.carA)+' + Person B '+money(12*s.carB)+' = '+money(12*(s.carA+s.carB))+'. The budget sets aside '+dollars(s.carA+s.carB)+' each month in both homes.');
+ spendingChart(s,m,f,per);
+ set('burnRatio','Loft housing uses '+percentOf(housing,'burnView')+' of household '+basisName('burnView')+' pay. Person A · '+percentOf(shares[0]*housing,'burnView',0)+'   Person B · '+percentOf(shares[1]*housing,'burnView',1)+'.');
+ set('foodNote','10% of itemized groceries is '+dollars((s.foodA+s.foodB)*.1)+'/mo. Enter your total estimate once under Spending reduction at loft.');
+ const fits=misses.every(v=>v<=.005);
+ set('result',!individual?'Expense gap':fits?'January targets fit':'Deposits reduced');$('result').className='tag'+(fits?'':' warm');
+ put('flowRows',(s.flow?'':row('Gross income',tax.map(t=>t.gross/12))+row('Tax, CPP & EI',tax.map(t=>(t.gross-t.net)/12)))+row('Net income',pay,'result')+row('Rent',rent)+['Electricity','Water','Wi-Fi'].map((name,j)=>row(name,shares.map(v=>v*m.billParts[s.scenario][[1,2,0][j]]))).join('')+row('Tenant insurance & other',shares.map(v=>v*(s.insurance+s.other)))+row('Living costs',personal)+row('Car insurance',[s.carA,s.carB])+row('Total expenses',spending,'result')+row('Savings',totals)+row('Cash cushion',cushion)+row('Money left after funded deposits',left,'result')+row('January after planned deposits',misses.map(v=>-v),'result'));
+ set('advice',(fits?'January’s scheduled deposits fit both budgets. ':misses.map((v,i)=>v>.005?people[i]+' needs '+money(v)+'/mo more for all January targets. ':'').join(''))+'This 2027 budget averages funded deposits before moving costs. The forecast includes the selected move-in setting.');
+ const proposed=shareForBalance(m);
+ $('balanceSplit').hidden=proposed===null||Math.abs(proposed-shares[0])<.00001;
+ set('balanceNote',$('balanceSplit').hidden?'':'Set Person A’s share to '+pct(proposed)+' and Person B’s to '+pct(1-proposed)+' to balance cash after January targets.');
+ set('utilTotal',money(utilities)+'/mo');
+ document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.case===s.scenario));
+ bills.forEach((v,i)=>{set('bill'+i,money(v));$('bill'+i).className=i===s.scenario?'sel':'';const margin=planned+utilities-v;set('margin'+i,money(margin));$('margin'+i).className=margin<-.005?'negative':'positive'});
+ const warn=billKeys.some((_,i)=>m.billParts[0][i]>m.billParts[1][i]||m.billParts[1][i]>m.billParts[2][i]);
+ set('rangeNotice',(warn?'Check the ranges. Some bills fall outside low-to-high order. ':'')+(s.cut>living?'The spending reduction is capped at total living costs.':''));
+ const line=(a,b)=>'<div class="row stat"><span>'+a+'</span><b>'+b+'</b></div>';
+ const fees=m.billParts[s.scenario];
+ put('utilBreak',line('Electricity',dollars(fees[1])+'/mo')+line('Water',dollars(fees[2])+'/mo')+line('Wi-Fi',dollars(fees[0])+'/mo'));
+
+ set('utilRatio','Utilities use '+percentOf(utilities,'util')+' of household '+basisName('util')+' pay. Person A · '+dollars(utilities*shares[0])+'/mo   Person B · '+dollars(utilities*shares[1])+'/mo.');
+ energyDisplay(s,m);
+ const idx=s.planYear-firstYear,plans=both((k,i)=>yearResult(s,m.forecast,i,idx)),settings=m.periods[idx].conf;
+ const selectedLeft=plans.map(r=>r.left/12),annualTotal=sum(plans.map(r=>r.total));
+ set('rate',percentOf(annualTotal/12,'saveView')+' of '+s.planYear+' '+basisName('saveView')+' income');
+ set('col3','Combined '+per);
+ const messages=[];
+ keys.forEach((k,i)=>{
+  const {from,end,saved:cashIn,entry,total}=plans[i];
+  accounts.forEach((a,j)=>{
+   const key=a+k,u=settings[key+'Unit'],v=cashIn[j]/12,col=[0,4,1,2,3][j];
+   if(j!==0)set('symbol'+key,['pc','pg'].includes(u)?'%':'$');
+   const status=j===2&&entry.firstRet?' · Regular from '+monthName(entry.firstRet):'';
+   const bonus=entry.bonus[j]>.005?'\nIncludes '+F(entry.bonus[j]/12)+per+' from split':'';
+   set('out'+key,F(v)+per+' · '+percentOf(v,'saveView',i)+' '+basisName('saveView')+status+bonus+'\n'+money(from[col])+' → '+money(end[col]));
+   $('out'+key).className='conversion';
+   if(!j&&cashIn[0]<m.forecast.targets[i][idx]-.005)messages.push(people[i]+' · FHSA shortfall of '+money(m.forecast.targets[i][idx]-cashIn[0])+'.')
+  });
+  if(entry.missed>.005)messages.push(people[i]+' · '+money(entry.missed)+' of regular deposits unfunded.');
+  if(entry.target>entry.allocated+.005)messages.push(people[i]+' · '+money(entry.allocated)+' of the '+money(entry.target)+' split fits this year.');
+  set('total'+(i+1),people[i]+' · '+F(total/12))
+ });
+ accounts.forEach((_,j)=>set('sum'+j,F((plans[0].saved[j]+plans[1].saved[j])/12)+per));
+ set('total0','Funded deposits');set('total3',F(annualTotal/12)+per);
+ [...selectedLeft,sum(selectedLeft)].forEach((v,i)=>{set('unspent'+(i+1),F(v)+per);$('unspent'+(i+1)).className=v<-.005?'negative':''});
+ const planLeft=plans.map((r,i)=>r.left/12-(r.entry.missed+Math.max(0,m.forecast.targets[i][idx]-r.saved[0]))/12);
+ const planRow=(label,vals)=>'<tr><td>'+label+'</td>'+[...vals,sum(vals)].map(v=>'<td class="'+(v<-.005?'negative':'')+'">'+dollars(v)+'</td>').join('')+'</tr>';
+ put('planRows',planRow('Average month',planLeft)+Array.from({length:12},(_,j)=>planRow(monthName(idx*12+j+1),m.forecast.margins.map(a=>a[idx*12+j]))).join(''));
+ put('planGap',[...planLeft,sum(planLeft)].map((v,i)=>'<div><span class="fine">'+(people[i]||'Combined')+'</span><b class="'+(v<-.005?'negative':'positive')+'">'+F(v)+per+'</b></div>').join(''));
+ const opening=m.forecast.rows[2][idx*12],closing=m.forecast.rows[2][idx*12+12];
+ set('allocMessage',s.planYear+' · House savings grow by '+money(houseFunds(closing)-houseFunds(opening))+' including '+dollars(sum(plans.map(r=>r.entry.interest)))+' in HISA interest. '+messages.join(' '));$('allocMessage').className='note'+(messages.length?' negative':'');
+ set('deduction','Based on projected 2027 deposits, the estimated tax reduction is '+money(benefit[0])+' for Person A and '+money(benefit[1])+' for Person B, totalling '+money(sum(benefit))+'.');
+ const targetAmounts=s.target?need.map(n=>n*12):goal,actual=tax.map(t=>s.target?t.net:t.gross);
+ set('incomeBasis','Current '+basisName('target')+' / yr');
+ set('salaryTarget',money(sum(targetAmounts))+'/yr '+basisName('target'));
+ set('targetCopy','Funding both January 2027 targets takes about '+money(sum(targetAmounts)/12)+' '+basisName('target')+' each month at this expense split.');
+ put('targets',[0,1,2].map(i=>{const n=i===2?sum(targetAmounts):targetAmounts[i],a=i===2?sum(actual):actual[i],diff=a-n,remaining=i===2?planned:-misses[i];return '<tr class="'+(i===2?'result':'')+'"><td>'+(people[i]||'Combined')+'</td><td>'+money(a)+'</td><td>'+money(n/12)+'</td><td>'+money(n)+'</td><td class="'+(diff<0?'negative':'')+'">'+signed(diff)+'</td><td class="'+(remaining<-.005?'negative':'positive')+'">'+dollars(remaining)+'</td></tr>'}).join(''));
+ const oneRow=(label,vals,cls='')=>'<tr class="'+cls+'"><td>'+label+'</td>'+[...vals,sum(vals)].map(v=>'<td>'+dollars(v)+'</td>').join('')+'</tr>';
+ const included=moving.map(v=>s.includeMove?v:0);
+ set('moveTotal',s.includeMove?dollars(sum(included))+' once':'Excluded');
+ $('moveTotal').className=s.includeMove?'tag warm':'tag';
+ const january=m.forecast.rows.slice(0,2).map(r=>r[1][5]),moveLeft=sum(january);
+ put('movingRows',oneRow('Rent overlap',overlap)+oneRow('Other setup',shares.map(r=>r*s.move))+oneRow('Included once',included,'result')+oneRow('First month expenses',included.map((v,i)=>v+spending[i]))+oneRow('Funded deposits',m.forecast.rows.slice(0,2).map((r,i)=>newDeposits(r[1],r[0])-sum(m.forecast.pension[i][1])-m.forecast.interest[i][1]+(s["drawAt"+keys[i]]===1?m.forecast.drawn[i]:0)))+oneRow('First month left',january,'result'));
+ set('moveMessage',(s.includeMove?'After the one-time costs, ':'With moving costs excluded, ')+(moveLeft<-.005?'the first month’s shortfall is '+dollars(-moveLeft):dollars(moveLeft)+' remains in the first month')+' after funded deposits and cushions. Regular expenses are unchanged.');
+ const loftYear=m.forecast.rows[2][12],stayYear=m.stay.rows[2][12],existing=houseFunds(m.forecast.rows[2][0]),fund=houseFunds(loftYear)-existing;
+ set('houseStart','Starting house balance · '+money(openingFHSA(s))+' in FHSAs + '+money(s.startHomeA+s.startHomeB)+' in extra house accounts + '+money(s.bank)+' elsewhere = '+money(existing+s.bank)+'. Count each amount once.');
+ set('timeRate','2027 projected house savings at the loft use '+percentOf(fund/12,'timeline')+' of '+basisName('timeline')+' household pay.');
+ const a=m.stay.hit,b=m.forecast.hit;
+ const upper=Math.max(1,a||0,b||0),time=(n,plan)=>n===0?'Reached':n!==null?n+' month'+(n===1?'':'s'):plan.blocked?'Budget gap':'Over 30 yrs / unfunded';
+ const timeline=(name,n,cl,plan)=>'<div class="row"><span>'+name+'</span><b>'+time(n,plan)+(n?' · '+monthName(n):'')+'</b></div><div class="track '+cl+'"><i style="width:'+(n?n/upper*100:0)+'%"></i></div>';
+ put('timelines',timeline('Stay put',a,'',m.stay)+timeline('Move to loft',b,'loft',m.forecast));
+ set('goalPlan','2027 at the loft · '+money(loftYear[0]-openingFHSA(s))+' in new FHSA deposits + '+money(loftYear[4]-s.startHomeA-s.startHomeB-m.forecast.interest[2][12])+' in extra house deposits + '+dollars(m.forecast.interest[2][12])+' in interest + '+money(Math.max(0,loftYear[5]))+' left over = '+money(fund)+'. Staying put would add '+money(houseFunds(stayYear)-existing)+'.'+(b?' By '+monthName(b)+', the loft total includes '+dollars(m.forecast.interest[2][b])+' of pre-tax HISA interest.':''));
+ set('setup',(s.goalEdited?'':'Illustrative goal. ')+(s.includeMove?dollars(sum(included))+' of moving costs are paid once before January deposits.':'Moving costs are excluded.'));
+ set('delay',a===null||b===null?'A date is shown only if the budget supports the goal within 30 years.':b===a?'Both options reach the goal in the same month.':'Moving would '+(b>a?'delay the goal by ':'bring the goal forward by ')+time(Math.abs(b-a))+'.');
+ renderProjection(s,m);
+ set('goalTime',time(b,m.forecast)); $('goalTime').className=b!==null?'good':'bad';
+ $('goalTime').parentElement.title='Loft · '+money(s.goal)+' down payment · '+(b?monthName(b)+' · ':'')+(s.includeMove?'including move-in costs':'excluding move-in costs');
+ set('bottomPeriod',s.planYear+' · planned balance');
+ [...planLeft,sum(planLeft)].forEach((v,i)=>{let id=['leftA','leftB','leftAll'][i];set(id,F(v)+per);$(id).className=v<-.005?'bad':'good'});
+ formatInputs();persist()
+}
+const dlg=$('presets');
+let folder=null;
+const pack=(name,x)=>({format:'HouseholdBudget',version:2,name,plan:clean(x)});
+function unpack(obj){
+ if(obj?.format!=='HouseholdBudget'||obj.version!==2)throw Error('Choose a Household budget JSON file.');
+ return clean(obj.plan)
+}
+function note(text,bad=false){set('msg',text);$('msg').className='fine'+(bad?' negative':'')}
+function loadPlan(plan,name){
+ const valid=clean(plan);
+ if(!confirm('Load “'+name+'”? This replaces the active plan in this browser. Save any changes before loading.'))return;
+ s=valid;sync();dlg.close();window.scrollTo(0,0)
+}
+async function importFile(file){
+ try{if(file.size>200000)throw Error('This file is too large for a budget preset.');
+ const obj=JSON.parse(await file.text());loadPlan(unpack(obj),file.name)}catch(e){note('Could not load the preset. '+e.message,true)}
+}
+const item=(dest,name,action,sub='Load')=>{const b=document.createElement('button'),label=document.createElement('span'),small=document.createElement('small');label.textContent=name;small.textContent=sub;b.append(label,small);b.onclick=action;$(dest).append(b)};
+function remember(dir){
+ return new Promise((resolve,reject)=>{
+ const req=indexedDB.open('loftPlanFolders',1);req.onupgradeneeded=()=>req.result.createObjectStore('places');
+ req.onerror=()=>reject(req.error);req.onsuccess=()=>{let db=req.result;
+ try{let tx=db.transaction('places',dir?'readwrite':'readonly'),table=tx.objectStore('places'),op=dir?table.put(dir,'budget'):table.get('budget');
+ tx.oncomplete=()=>{db.close();resolve(op.result)};tx.onabort=()=>{db.close();reject(tx.error)}}catch(e){db.close();reject(e)}}
+ })
+}
+function folderStatus(){
+ const canDir=!!window.showDirectoryPicker;
+ $('linkFolder').hidden=!canDir;$('refresh').hidden=!canDir;
+ set('where',folder?'Folder selected · '+folder.name+'. Files stay separate from browser autosave.':canDir?'Choose Nothing / Budget to save and list files directly in that folder. Otherwise choose a location for each file.':window.showSaveFilePicker?'Select Nothing / Budget when saving.':'The browser downloads a JSON file. Choose Nothing / Budget as the destination.');
+}
+async function choose(){
+ try{
+ let dir=await window.showDirectoryPicker({id:'loftPlanBudget',mode:'readwrite'});
+ folder=dir;folderStatus();note('Selected '+dir.name+'.');
+ try{await remember(folder)}catch{}
+ await listFolder()
+ }catch(e){if(e.name!=='AbortError')note('Folder access is unavailable. Use Open JSON file or Save file instead.',true)}
+}
+async function listFolder(){
+ if(!folder)return choose();
+ try{
+ if(await folder.requestPermission({mode:'readwrite'})!=='granted')throw Error('Folder permission is needed.');
+ $('folderItems').replaceChildren();let entries=[];
+ for await(let [name,h] of folder.entries())if(h.kind==='file'&&/\.json$/i.test(name))entries.push([name,h]);
+ entries.sort((a,b)=>a[0].localeCompare(b[0]));
+ for(const [name,h] of entries)item('folderItems',name,async()=>{try{await importFile(await h.getFile())}catch{note('File unavailable. Refresh the folder list.',true)}});
+ if(!entries.length)set('folderItems','No JSON files in this folder.');
+ }catch(e){folder=null;folderStatus();note('Could not list this folder. Select Budget again or use Open JSON file.',true)}
+}
+function filename(n){
+ const cleanName=n.trim().replace(/[<>:"/\\|?*\u0000-\u001F]/g,'-').replace(/\.json$/i,'').replace(/[. ]+$/g,'');
+ if(!cleanName||/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(cleanName))throw Error('Enter a valid preset name.');
+ return cleanName+'.json'
+}
+function download(data,name){
+ const url=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+ note('Download requested. Keep '+name+' in Nothing / Budget.')
+}
+async function savePreset(){
+ $('write').disabled=true;
+ try{
+ const name=filename($('presetName').value),data=JSON.stringify(pack(name.slice(0,-5),s),null,2);
+ let file;
+ if(folder){
+ if(await folder.requestPermission({mode:'readwrite'})!=='granted'){folder=null;folderStatus();throw Error('Choose the folder again or save to a new location.')}
+ try{file=await folder.getFileHandle(name)}catch(e){if(e.name!=='NotFoundError')throw e}
+ if(file){const prev=await file.getFile();if(prev.size>200000)throw Error('Use a different file name.');
+ try{unpack(JSON.parse(await prev.text()))}catch{throw Error('This file is not a budget preset. Choose another name.')}
+ if(!confirm('Replace the preset '+name+' in '+folder.name+'?'))return}
+ else file=await folder.getFileHandle(name,{create:true})
+ }else if(window.showSaveFilePicker){
+ file=await window.showSaveFilePicker({id:'loftPlanBudget',suggestedName:name,types:[{description:'Household budget',accept:{'application/json':['.json']}}]})
+ }else return download(data,name);
+ const writer=await file.createWritable();await writer.write(data);await writer.close();
+ const check=await file.getFile();if(await check.text()!==data)throw Error('The saved file could not be verified.');
+ note('Saved '+file.name+'.');if(folder)await listFolder()
+ }catch(e){if(e.name!=='AbortError'){note('Could not save. '+e.message,true);$('download').hidden=false}}
+ finally{$('write').disabled=false}
+}
+function openPresets(save){
+ note('');$('presetName').value='';folderStatus();$('folderItems').replaceChildren();dlg.showModal();dlg.scrollTop=0;
+ if(save)$('presetName').focus();else $('browse').focus({preventScroll:true});
+ if(folder)folder.queryPermission({mode:'readwrite'}).then(v=>{if(v==='granted'&&dlg.open)listFolder()}).catch(()=>{})
+}
+function init(){
+ build();buildYears();bindChart();
+ for(const v of views){$(v+'N').onclick=()=>{s[v]=true;render()};$(v+'G').onclick=()=>{s[v]=false;render()}}
+ for(let j=0;j<3;j++)$('who'+j).onclick=()=>{s.who=j;render()};
+ for(const id of ['waterIncluded'])$(id).onchange=()=>{s[id]=$(id).checked;render()};
+ $('resetPower').onclick=()=>{Object.assign(s,powerDefaults(s));sync()};
+ document.querySelectorAll('[data-key]').forEach(el=>{
+ let k=el.dataset.key;
+ if(k.startsWith('matchOn')||k.startsWith('when')||k.startsWith('autoSplit')){el.onchange=()=>{setPlanField(k,+el.value);render()};return}
+ if(k==='split'){el.onchange=()=>{
+ const prev=model(s).shares[0];s.split=el.value;
+ if(s.split==='half')s.share=50;
+ if(s.split==='custom')s.share=Math.round(prev*10000)/100;
+ sync()
+ };return}
+ el.oninput=()=>{if(!el.validity.valid||el.value==='')return;
+ setPlanField(k,Number(el.value));
+ if(['payA','payB'].includes(k))s.example=false;
+ if(['goal','bank'].includes(k))s.goalEdited=true;
+ render()};
+ el.onblur=()=>{if(!el.validity.valid){if(el.value===''){el.value='0';el.oninput()}else el.value=num(yearSettings(s,s.planYear)[k])}}
+  });
+ bindFH();
+ document.querySelectorAll('[data-unit]').forEach(el=>el.onchange=()=>changeUnit(el.dataset.unit,el.value));
+ document.querySelectorAll('[data-case]').forEach(el=>el.onclick=()=>{s.scenario=+el.dataset.case;render()});
+ function manualShare(value){
+ s.share=value;s.split=value===50?'half':'custom';
+ $('split').value=s.split;document.querySelector('[data-key="share"]').value=value;
+ render()
+ }
+ $('ratio').oninput=()=>manualShare(+$('ratio').value);
+ $('equalize').onclick=()=>manualShare(50);
+ $('balanceSplit').onclick=()=>{let proposed=shareForBalance();if(proposed!==null){s.split='custom';s.share=proposed*100;sync()}};
+ $('year').onclick=()=>{s.yearly=true;render()};$('month').onclick=()=>{s.yearly=false;render()};
+ $('gross').onclick=()=>{s.after=false;render()};$('net').onclick=()=>{s.after=true;render()};
+ $('save').onclick=()=>openPresets(true);$('load').onclick=()=>openPresets(false);$('close').onclick=()=>dlg.close();
+ $('browse').onclick=()=>$('file').click();$('file').onchange=async e=>{let file=e.target.files[0];if(file)await importFile(file);e.target.value=''};
+ $('linkFolder').onclick=choose;$('refresh').onclick=listFolder;$('write').onclick=savePreset;
+ $('download').onclick=()=>{try{let n=filename($('presetName').value);download(JSON.stringify(pack(n.slice(0,-5),s),null,2),n)}catch(e){note(e.message,true)}};
+ for(let [name,x] of starters)item('starter',name,()=>loadPlan(x,name),money(x.payA)+' + '+money(x.payB));
+ if(window.showDirectoryPicker)remember().then(h=>{if(!folder&&h){folder=h;folderStatus()}}).catch(()=>{});
+ $('top').onclick=()=>window.scrollTo(0,0);$('print').onclick=()=>window.print();
+ let opened=[];window.onbeforeprint=()=>{opened=Array.from(document.querySelectorAll('main details:not([open]):not(.card)'));opened.forEach(d=>d.open=true)};window.onafterprint=()=>opened.forEach(d=>d.open=false);
+ sync()
+}
+init();
+</script></body></html>
