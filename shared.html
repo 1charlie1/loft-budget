@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-CA"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b6g0IPL6Hghuj/DmKBanTrKJIAbGPTUfFHV9DFI7hQA='; style-src 'unsafe-inline'; connect-src https://kgtpswhjsththlrtehgm.supabase.co; img-src data:; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shared loft budget</title>
+<html lang="en-CA"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Iz1GHpvj5y61Wtj1Yrftj26/NlO0awjBDCnVKolxApM='; style-src 'unsafe-inline'; connect-src https://kgtpswhjsththlrtehgm.supabase.co; img-src data:; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shared loft budget</title>
 <style>
 :root{--ink:#152f2b;--muted:#566c66;--green:#136752;--line:#dce5e0;--soft:#e7f3ec;--gold:#efb757;--bad:#a14423;--mid:#89bbae;--bg:#f5f8f6}
 *{box-sizing:border-box}
@@ -360,7 +360,6 @@ dialog .tools{flex-wrap:wrap}
    <button id="signButton" class="primary">Sign in</button>
    <p id="authNote" role="status" class="note">Use the account created by the budget owner.</p>
   </form>
-  <a class="note" href="./">Open the calculator saved in this browser</a>
  </section>
 </div>
 <main id="liveMain" class="wrap" hidden>
@@ -1428,7 +1427,7 @@ function startLive(){
  $('useLocal').onclick=()=>{
   try{const data=localStorage.getItem(storage);if(!data)throw Error();
    if(!rev)loadPlan(clean(JSON.parse(data)),'the budget from this browser')
-  }catch{alert('Open the calculator and save a preset, then load it here.')}
+  }catch{alert('Could not read the saved budget. Use Presets to load a JSON backup.')}
  };
  $('logout').onclick=async()=>{
   if(changed()){statusLive('Wait until your edits are saved before signing out.',true);latestChange=0;await pump();if(changed())return}

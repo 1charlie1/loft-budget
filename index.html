@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-CA"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loft · Home budget</title>
+<html lang="en-CA"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Iz1GHpvj5y61Wtj1Yrftj26/NlO0awjBDCnVKolxApM='; style-src 'unsafe-inline'; connect-src https://kgtpswhjsththlrtehgm.supabase.co; img-src data:; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shared loft budget</title>
 <style>
 :root{--ink:#152f2b;--muted:#566c66;--green:#136752;--line:#dce5e0;--soft:#e7f3ec;--gold:#efb757;--bad:#a14423;--mid:#89bbae;--bg:#f5f8f6}
 *{box-sizing:border-box}
@@ -334,15 +334,43 @@ dialog .tools{flex-wrap:wrap}
 .nameFields input{display:block;width:100%;background:white;border:1px solid #c9d8d1;padding:10px 11px;font-size:1rem;border-radius:9px;font-weight:600;color:var(--ink);min-width:0}
 .nameFields input:focus{border-color:var(--green);outline:2px solid #a2cbbd}
 #income .field,.personName,.splitLabels>div,.plotCard h3,.annualBox h3,#footerBar .note,#allocation .col{overflow-wrap:anywhere}
+
+.signin{max-width:440px;margin:clamp(30px,10vh,100px) auto;padding:clamp(20px,5vw,34px)}
+.signin h1{font-size:1.8rem;letter-spacing:-.04em;margin:12px 0 8px;line-height:1.15}
+.signin .field,.signin button,.signin p{margin:15px 0;display:block;width:100%}
+.signin button{padding:12px}
+.signin input,#pwDialog input{display:block;width:100%;margin-top:6px;border:1px solid #c5d4cd;border-radius:9px;padding:11px;font-size:1rem;background:#fff;color:var(--ink)}
+.lockmark,.sharebar,.sharebar>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sharebar{justify-content:space-between;padding:12px 16px;background:#e4f1eb;border-radius:14px;margin-bottom:12px}
+.lockmark,.sharebar,#syncStatus{color:#0d6049;font-size:.92rem}
+#syncStatus[data-warn=true],#authNote[data-warn=true]{color:#973b1d;font-weight:600}
+#pwDialog{width:min(400px,92vw)}
+@media print{.sharebar{display:none!important}}
 </style></head><body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="ihome" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3Z M8 16v-2m4 2v-5m4 5V9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="ipin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iedit" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M9 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4M15 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iprint" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="icheck" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1 0-10 6 6 0 0 1 11.6 1.1A4.5 4.5 0 0 1 18 18M8 15l3 3 5-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="ipeople" viewBox="0 0 24 24"><path d="M15 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4a3.5 3.5 0 0 1 0 6.5M17 13a5 5 0 0 1 5 5v2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iwallet" viewBox="0 0 24 24"><path d="M20 8H5a2 2 0 1 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8M21 12h-5v4h5Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="itarget" viewBox="0 0 24 24"><path d="M20.5 10a9 9 0 1 1-6.5-6.5M16 12a4 4 0 1 1-4-4M12 12l6-6m-1 1V4l3-3v3h3l-3 3z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="icalc" viewBox="0 0 24 24"><path d="M5 2h14v20H5ZM8 6h8v3H8ZM9 13h.1m3 0h.1m3 0h.1M9 17h.1m3 0h.1m3 0h.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iclose" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="ichart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-3m6 3V9m6 7V4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iperson" viewBox="0 0 24 24"><path d="M20 21a8 7 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="ireset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol></svg>
 
-<main class="wrap">
-<div class="row heading dashboardTools"><div class="tools"><span class="flex" id="saved"><svg class="ic" aria-hidden="true"><use href="#icheck"/></svg> Saved on this device</span><button class="plain" id="print" aria-label="Print budget" title="Print budget"><svg class="ic" aria-hidden="true"><use href="#iprint"/></svg><span class="txt">Print</span></button><button id="load">Presets</button><button class="primary" id="save"><svg class="ic" aria-hidden="true"><use href="#iedit"/></svg> Save preset</button></div>
+<div id="gate" class="wrap">
+ <section class="signin">
+  <div class="lockmark"><svg class="ic" aria-hidden="true"><use href="#ipeople"/></svg> Invite only</div>
+  <h1>Shared loft budget</h1>
+  <p class="note">Sign in to see the latest figures and edit one plan together. Everyone with access can see both incomes and savings.</p>
+  <form id="signForm">
+   <label class="field">Email<input id="loginEmail" type="email" required autocomplete="username" placeholder="name@example.com"></label>
+   <label class="field">Password<input id="loginPassword" type="password" required autocomplete="current-password"></label>
+   <button id="signButton" class="primary">Sign in</button>
+   <p id="authNote" role="status" class="note">Use the account created by the budget owner.</p>
+  </form>
+ </section>
+</div>
+<main id="liveMain" class="wrap" hidden>
+<div class="sharebar"><div><b>Shared budget</b> <span role="status" id="syncStatus">Connecting…</span></div>
+<div class="tools"><button id="useLocal" hidden>Bring in browser budget</button><button class="plain" id="passwordChange">Change password</button><button id="logout">Sign out</button></div></div>
+<dialog id="pwDialog"><form id="pwForm"><h2>Change password</h2><label class="field mt">New password<input type="password" id="newPW" minlength="12" required autocomplete="new-password"></label><label class="field mt">Repeat password<input type="password" id="againPW" minlength="12" required autocomplete="new-password"></label><p class="note mt" id="pwNote" role="status">Use 12 characters or more.</p><div class="row mt"><button type="button" id="pwClose">Cancel</button><button class="primary" id="pwSave">Update password</button></div></form></dialog>
+<div class="row heading dashboardTools"><div class="tools"><button class="plain" id="print" aria-label="Print budget" title="Print budget"><svg class="ic" aria-hidden="true"><use href="#iprint"/></svg><span class="txt">Print</span></button><button id="load">Presets</button><button class="primary" id="save"><svg class="ic" aria-hidden="true"><use href="#iedit"/></svg> Save preset</button></div>
 <div class="switch" role="group" aria-label="Budget period"><button id="month" aria-pressed="true">Monthly</button><button id="year" aria-pressed="false">Yearly</button></div></div>
 
 
-<p class="fine" style="margin:8px 0 16px">Vancouver loft budget · Example amounts are editable. Changes on this page save in this browser only. <a href="./shared.html" style="font-weight:700;color:#0b6752">Sign in to the shared budget →</a></p><div class="grid">
+<p class="fine" style="margin:8px 0 16px" id="liveNote"></p><div class="grid">
 <section>
 <div class="row heading"><h2 class="head"><svg class="ic" aria-hidden="true"><use href="#ipeople"/></svg> Income</h2><div class="switch mini" role="group" aria-label="Income display"><button id="gross">Gross</button><button id="net">Net</button></div></div>
 <div class="fields mt nameFields">
@@ -453,11 +481,11 @@ dialog .tools{flex-wrap:wrap}
 <p><b>House savings.</b> Person A and Person B are assumed eligible with sufficient <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html" target="_blank" rel="noopener">FHSA participation room</a>. Check each CRA account before contributing. The first year of this projection assumes up to $8,000 in unused room carried forward. New accounts start with $8,000 of room. The usual lifetime limit is $40,000 per person. The estimated tax benefit assumes both <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/tax-deductions-fhsa-contributions.html" target="_blank" rel="noopener">claim their deductions</a> in the same tax year. It is excluded from monthly pay and is not a guaranteed refund.</p>
 <p><b>Decision rule.</b> The salary recommendation covers the household budget, selected savings and an unallocated cushion for surprises. Each person is assessed against their share of expenses. The timeline adds leftover cash to funded home deposits. The cushion does not replace an emergency fund. Check one-time moving costs and cash tied up in deposits separately. These figures are planning estimates.</p>
 </details></div>
-<footer class="fine" id="foot">Autosaved in this browser. Save a preset to keep a portable file.</footer></main>
-<div id="footerBar"><div class="wrap"><span class="tag" id="bottomPeriod"></span><span class="note">Person A <b id="leftA"></b></span><span class="note">Person B <b id="leftB"></b></span><span class="note">Combined <b id="leftAll"></b></span><a class="note goalLink" href="#goalCard">Time to goal <b id="goalTime"></b></a><button class="plain" id="top">Top</button></div></div>
+<footer class="fine" id="foot">Shared plan · Invite only. Save a preset to keep a portable file.</footer></main>
+<div id="footerBar" hidden><div class="wrap"><span class="tag" id="bottomPeriod"></span><span class="note">Person A <b id="leftA"></b></span><span class="note">Person B <b id="leftB"></b></span><span class="note">Combined <b id="leftAll"></b></span><a class="note goalLink" href="#goalCard">Time to goal <b id="goalTime"></b></a><button class="plain" id="top">Top</button></div></div>
 <dialog id="editCost" aria-labelledby="editTitle"><form id="costForm"><h2 id="editTitle"></h2><p class="note mt" id="editNote"></p><div class="fields mt" id="editFields"></div><div class="row heading mt"><button type="button" id="cancelCost">Cancel</button><button class="primary">Apply changes</button></div></form></dialog><dialog id="presets" aria-labelledby="presetTitle">
 <div class="row"><h2 id="presetTitle">Budget presets</h2><button class="plain" aria-label="Close" id="close"><svg class="ic" aria-hidden="true"><use href="#iclose"/></svg></button></div>
-<p class="note space">The current plan autosaves in this browser. Preset files include both salaries and savings in plain text. Use a named JSON file to keep a snapshot or move it between devices.</p>
+<p class="note space">Everyone with access can see your edits. Preset files include both salaries and savings in plain text. Use a named JSON file to keep a snapshot or move it between devices.</p>
 <div id="saveBox" class="mt"><label class="field">Preset name<input type="text" id="presetName" maxlength="70" placeholder="Our budget"></label>
 <div class="tools mt"><button class="primary" id="write">Save file</button><button id="linkFolder">Choose Budget folder</button><button hidden id="download">Download JSON</button></div>
 <p class="fine space" id="where"></p></div>
@@ -465,7 +493,7 @@ dialog .tools{flex-wrap:wrap}
 <h3>Load a saved budget</h3><div class="tools space"><button id="browse">Open JSON file</button><button id="refresh">List folder presets</button></div><input hidden id="file" type="file" accept=".json,application/json">
 <div class="shelf" id="folderItems"></div>
 <h3>Starting points</h3><div class="shelf" id="starter"></div>
-<p class="fine">These use example salaries. Loading a preset replaces the active browser plan. Previously saved files remain unchanged.</p>
+<p class="fine">These use example salaries. Loading a preset replaces the shared plan for everyone. Previously saved files remain unchanged.</p>
 </dialog>
 <div id="hoverValue" role="tooltip" hidden></div><script>
 'use strict';
@@ -1265,16 +1293,165 @@ function clean(o){
  validateYears(o,res);
  return res
 }
-function restore(){
- try{let raw=localStorage.getItem(storage);if(raw){const stored=JSON.parse(raw);if(stored.horizon===60&&stored.includeMove===undefined)stored.horizon=24;return clean(stored)}
- const prior=localStorage.getItem('loftPlan.budget.v2');
- if(prior){const x=clean(JSON.parse(prior));if(x.split==='net'){x.split='half';x.share=50}return x}
- let old=JSON.parse(localStorage.getItem('loftPlan.v1'));if(!old)return {...base};
- let x={...base};for(let k of ['payA','payB','rent','spendA','spendB','common','cut','oldA','oldB','oldWifi','oldOther','move','insurance','other','fhsaA','fhsaB','goal','bank','yearly','goalEdited'])x[k]=old[k]??base[k];
- x.wifi1=old.wifi;x.power1=old.hydro;x.power2=old.cold;x.water1=old.water;x.homeA=x.homeB=old.extra/2;x.bufferA=x.bufferB=old.buffer/2;x.example=!old.custom;return clean(x)
- }catch{return {...base}}
+const endpoint='https://kgtpswhjsththlrtehgm.supabase.co';
+const publishable='sb_publishable_ojvigsgHsL23TlaCINrt7A_vSesXhx8';
+const localViews=['who','yearly','after','chartMask','chartMonthly','horizon','planYear','powerPeriod','fahrenheit',...views];
+const prefs=x=>Object.fromEntries(localViews.map(k=>[k,x[k]]));
+const shared=x=>structuredClone(clean({...x,...prefs(base)}));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+let s=structuredClone(base), auth=null, refreshing=null, ready=false, busy=false, rev=-1, baseline=null, saveTimer, retryAt=0, latestChange=0;
+function statusText(id,text,warn=false){set(id,text);$(id).dataset.warn=String(warn)}
+function statusLive(text,warn=false){statusText('syncStatus',text,warn)}
+function changed(){
+ if(!ready)return false;
+ try{return !same(shared(s),baseline)}catch{return true}
 }
-let s=restore();
+function persist(){
+ if(!ready||!changed())return;
+ latestChange=Date.now();
+ statusLive('Saving…');
+ clearTimeout(saveTimer);
+ saveTimer=setTimeout(pump,350);
+}
+async function call(path,method='GET',data,token){
+ const headers={apikey:publishable,'Content-Type':'application/json'};
+ if(token)headers.Authorization='Bearer '+token;
+ if(method==='PATCH')headers.Prefer='return=representation';
+ const req=await fetch(endpoint+path,{method,headers,body:data?JSON.stringify(data):undefined,cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(14000),keepalive:method==='PATCH'&&JSON.stringify(data).length<30000});
+ if(!req.ok)throw Object.assign(Error('Request failed'),{status:req.status});
+ return req.status===204?null:req.json()
+}
+async function token(){
+ if(!auth)throw Object.assign(Error(),{status:401});
+ if(auth.expires_at*1000>Date.now()+90000)return auth.access_token;
+ if(!refreshing)refreshing=call('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:auth.refresh_token}).then(x=>{
+  if(auth)auth=x;
+  return x.access_token
+ }).catch(e=>{if(e.status===400)e.status=401;throw e}).finally(()=>refreshing=null);
+ return refreshing
+}
+const rest=async(query,patch)=>call('/rest/v1/loft_plan?id=eq.1&'+query,patch?'PATCH':'GET',patch,await token());
+function mergeEdits(before,here,there){
+ const collisions=[];
+ function combine(a,b,c,path){
+  if(same(a,b))return c;
+  if(same(a,c)||same(b,c))return b;
+  if(path.length<3&&[a,b,c].every(v=>v===undefined||v&&typeof v==='object'&&!Array.isArray(v))&&b&&c){
+    const out={};
+    for(const k of new Set([...Object.keys(a||{}),...Object.keys(b),...Object.keys(c)])){
+     const v=combine(a?.[k],b[k],c[k],[...path,k]);
+     if(v!==undefined)out[k]=v
+    }
+    return out
+  }
+  collisions.push({path,b,c});return c
+ }
+ const next=combine(before,here,there,[]);
+ if(collisions.length){
+  const list=collisions.slice(0,4).map(({path,b,c})=>path.join(' / ')+'   ·   mine '+(b??'cleared')+'   ·   shared '+(c??'cleared')).join('\n');
+  if(confirm('Both of you edited the same setting. Keep your value for the overlapping edits? Cancel keeps the shared value.\n\n'+list)){
+   for(const {path,b} of collisions){
+    const parent=path.slice(0,-1).reduce((o,k)=>o[k]??={},next);
+    if(b===undefined)delete parent[path.at(-1)];else parent[path.at(-1)]=b
+   }
+  }
+ }
+ return clean(next)
+}
+function accept(row){
+ if(!row||!Number.isInteger(row.revision))throw Object.assign(Error(),{status:403});
+ if(row.revision===rev)return;
+ if(!row.plan&&row.revision!==0)throw Error('Invalid record');
+ const remote=shared(row.plan||base);
+ const next=ready?mergeEdits(baseline,shared(s),remote):remote;
+ const active=document.activeElement;
+ if(ready&&$('editCost').open){$('editCost').close();alert('The shared budget changed. Reopen the expense to edit its latest amount.')}
+ if(ready&&active&&active!==document.body&&active.tagName==='INPUT')active.blur();
+ s=clean({...next,...prefs(s)});
+ baseline=structuredClone(remote);rev=row.revision;
+ $('gate').hidden=true;$('liveMain').hidden=false;$('footerBar').hidden=false;
+ $('useLocal').hidden=true;
+ try{if(!rev&&localStorage.getItem(storage))$('useLocal').hidden=false}catch{}
+ ready=true;sync();window.dispatchEvent?.(new Event('resize'))
+}
+function lock(message){
+ auth=null;ready=false;baseline=null;rev=-1;clearTimeout(saveTimer);
+ for(const d of document.querySelectorAll('dialog[open]'))d.close();
+ $('liveMain').hidden=true;$('footerBar').hidden=true;$('gate').hidden=false;
+ $('loginPassword').value='';$('signButton').disabled=false;
+ $('hoverValue').hidden=true;$('hoverValue').replaceChildren();$('editFields').replaceChildren();s=structuredClone(base);sync();statusText('authNote',message,true)
+}
+function report(e){
+ if(e.status===401||e.status===403){lock('Your session ended or access was removed. Sign in again.');return}
+ retryAt=Date.now()+3500;
+ statusLive(changed()?'Not saved · retrying. Keep this tab open.':'Connection interrupted · retrying',true)
+}
+function markClean(){
+ statusLive(rev?'✓ Saved · live':'Live · example figures');
+ set('liveNote',rev?'Changes save for everyone. Chart and display choices stay in this tab.':'Start with the example figures below, or load your own preset. The first edit starts your shared plan.')
+}
+async function pump(){
+ if(!ready||busy||Date.now()<retryAt)return;
+ if(!document.hidden&&Date.now()-latestChange<320&&changed())return;
+ busy=true;let success=false;
+ try{
+  if(changed()){
+   const sent=shared(s);
+   const rows=await rest('revision=eq.'+rev+'&select=revision',{plan:sent,revision:rev+1});
+   if(!ready)return;
+   if(rows.length){baseline=sent;rev=rows[0].revision;$('useLocal').hidden=true}
+   else {const row=(await rest('select=revision,plan'))[0];if(ready)accept(row)}
+  }else{
+   const info=(await rest('select=revision'))[0];
+   if(!info)throw Object.assign(Error(),{status:403});
+   if(!ready)return;
+   if(info.revision!==rev){const row=(await rest('select=revision,plan'))[0];if(ready)accept(row)}
+  }
+  if(!changed())markClean();
+  success=true
+ }catch(e){report(e)}
+ finally{busy=false;if(success&&changed())persist()}
+}
+function startLive(){
+ $('signForm').onsubmit=async e=>{
+  e.preventDefault();if($('signButton').disabled)return;
+  $('signButton').disabled=true;statusText('authNote','Opening the shared budget…');
+  try{
+   auth=await call('/auth/v1/token?grant_type=password','POST',{email:$('loginEmail').value.trim(),password:$('loginPassword').value});
+   $('loginPassword').value='';
+   const row=(await rest('select=revision,plan'))[0];
+   retryAt=0;accept(row);markClean();statusText('authNote','')
+  }catch(e){lock(e.status===400||e.status===401||e.status===403?'Check the email and password for your invited account.':e.status===429?'Too many attempts. Try again later.':'Could not open the budget. Check the connection and try again.')}
+  finally{$('signButton').disabled=false}
+ };
+ $('useLocal').onclick=()=>{
+  try{const data=localStorage.getItem(storage);if(!data)throw Error();
+   if(!rev)loadPlan(clean(JSON.parse(data)),'the budget from this browser')
+  }catch{alert('Could not read the saved budget. Use Presets to load a JSON backup.')}
+ };
+ $('logout').onclick=async()=>{
+  if(changed()){statusLive('Wait until your edits are saved before signing out.',true);latestChange=0;await pump();if(changed())return}
+  const t=auth?.access_token;lock('');$('loginEmail').value='';
+  try{if(t)await call('/auth/v1/logout?scope=local','POST',undefined,t)}catch{}
+  location.reload()
+ };
+ $('passwordChange').onclick=()=>{$('pwForm').reset();set('pwNote','Use 12 characters or more.');$('pwDialog').showModal()};
+ $('pwClose').onclick=()=>$('pwDialog').close();
+ $('pwDialog').onclose=()=>$('pwForm').reset();
+ $('pwForm').onsubmit=async e=>{
+  e.preventDefault();if($('newPW').value!==$('againPW').value){set('pwNote','Passwords do not match.');return}
+  $('pwSave').disabled=true;
+  try{await call('/auth/v1/user','PUT',{password:$('newPW').value},await token());$('pwDialog').close();alert('Password changed.')}
+  catch{set('pwNote','Unable to update. Sign in again and use a different password.')}
+  finally{$('pwSave').disabled=false}
+ };
+ setInterval(()=>{if(!document.hidden&&ready)pump()},1800);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden||changed())pump()});
+ window.addEventListener('online',()=>{retryAt=0;pump()});
+ window.addEventListener('beforeunload',e=>{if(changed()){e.preventDefault();e.returnValue=''}});
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+}
+
 const grouped=new Intl.NumberFormat('en-CA',{maximumFractionDigits:8});
 function formatInputs(){
  for(const el of document.querySelectorAll('input[type="number"],input[data-grouped]')){
@@ -1294,9 +1471,6 @@ function formatInputs(){
   const v=Number(el.value.replaceAll(',',''));
   if(Number.isFinite(v)&&v>=1000){el.type='text';el.value=grouped.format(v)}
  }
-}
-function persist(){
- try{localStorage.setItem(storage,JSON.stringify(s));set('saved','✓ Saved in this browser')}catch{set('saved','Session only');set('foot','Autosave unavailable. Save a JSON file before closing this page.')}
 }
 function monthly(v,u,take,grossPay){return u==='yr'?v/12:u==='pc'?v*take/100:u==='pg'?v*grossPay/100:v}
 function model(x){
@@ -1499,13 +1673,13 @@ const dlg=$('presets');
 let folder=null;
 const pack=(name,x)=>({format:'HouseholdBudget',version:2,name,plan:clean(x)});
 function unpack(obj){
- if(obj?.format!=='HouseholdBudget'||obj.version!==2)throw Error('Choose a Household budget JSON file.');
+ if(!['HouseholdBudget','MarpoleBudget'].includes(obj?.format)||obj.version!==2)throw Error('Choose a Household budget JSON file.');
  return clean(obj.plan)
 }
 function note(text,bad=false){set('msg',text);$('msg').className='fine'+(bad?' negative':'')}
 function loadPlan(plan,name){
  const valid=clean(plan);
- if(!confirm('Load “'+name+'”? This replaces the active plan in this browser. Save any changes before loading.'))return;
+ if(!confirm('Load “'+name+'”? This will share both incomes, names and savings with all invited users and replace the shared plan.'))return;
  s=valid;sync();dlg.close();window.scrollTo(0,0)
 }
 async function importFile(file){
@@ -1524,7 +1698,7 @@ function remember(dir){
 function folderStatus(){
  const canDir=!!window.showDirectoryPicker;
  $('linkFolder').hidden=!canDir;$('refresh').hidden=!canDir;
- set('where',folder?'Folder selected · '+folder.name+'. Files stay separate from browser autosave.':canDir?'Choose Nothing / Budget to save and list files directly in that folder. Otherwise choose a location for each file.':window.showSaveFilePicker?'Select Nothing / Budget when saving.':'The browser downloads a JSON file. Choose Nothing / Budget as the destination.');
+ set('where',folder?'Folder selected · '+folder.name+'. Files stay separate from the shared budget.':canDir?'Choose Nothing / Budget to save and list files directly in that folder. Otherwise choose a location for each file.':window.showSaveFilePicker?'Select Nothing / Budget when saving.':'The browser downloads a JSON file. Choose Nothing / Budget as the destination.');
 }
 async function choose(){
  try{
@@ -1632,5 +1806,5 @@ function init(){
  let opened=[];window.onbeforeprint=()=>{opened=Array.from(document.querySelectorAll('main details:not([open]):not(.card)'));opened.forEach(d=>d.open=true)};window.onafterprint=()=>opened.forEach(d=>d.open=false);
  sync()
 }
-init();
+init();startLive();
 </script></body></html>
