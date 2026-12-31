@@ -331,6 +331,9 @@ dialog .tools{flex-wrap:wrap}
 #pensionSettings [hidden]{display:none!important}.fields .field{min-width:0}.money input[type=text]{font:inherit;font-weight:600;color:var(--ink)}
 @media(max-width:540px){#planGap b{font-size:.87rem;overflow-wrap:anywhere}.incomeSummary .switch{position:static;margin-top:9px;width:fit-content}.dashboardTools .tools{gap:5px}#editFields{grid-template-columns:1fr}.liveKey{grid-template-columns:1fr}}
 @media print{.dashboardTools{display:none}}
+.nameFields input{display:block;width:100%;background:white;border:1px solid #c9d8d1;padding:10px 11px;font-size:1rem;border-radius:9px;font-weight:600;color:var(--ink);min-width:0}
+.nameFields input:focus{border-color:var(--green);outline:2px solid #a2cbbd}
+#income .field,.personName,.splitLabels>div,.plotCard h3,.annualBox h3,#footerBar .note,#allocation .col{overflow-wrap:anywhere}
 </style></head><body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="ihome" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3Z M8 16v-2m4 2v-5m4 5V9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="ipin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iedit" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M9 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4M15 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iprint" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="icheck" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1 0-10 6 6 0 0 1 11.6 1.1A4.5 4.5 0 0 1 18 18M8 15l3 3 5-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="ipeople" viewBox="0 0 24 24"><path d="M15 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4a3.5 3.5 0 0 1 0 6.5M17 13a5 5 0 0 1 5 5v2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iwallet" viewBox="0 0 24 24"><path d="M20 8H5a2 2 0 1 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8M21 12h-5v4h5Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="itarget" viewBox="0 0 24 24"><path d="M20.5 10a9 9 0 1 1-6.5-6.5M16 12a4 4 0 1 1-4-4M12 12l6-6m-1 1V4l3-3v3h3l-3 3z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="icalc" viewBox="0 0 24 24"><path d="M5 2h14v20H5ZM8 6h8v3H8ZM9 13h.1m3 0h.1m3 0h.1M9 17h.1m3 0h.1m3 0h.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iclose" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="ichart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-3m6 3V9m6 7V4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="iperson" viewBox="0 0 24 24"><path d="M20 21a8 7 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol><symbol id="ireset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol></svg>
 
@@ -342,6 +345,10 @@ dialog .tools{flex-wrap:wrap}
 <p class="fine" style="margin:8px 0 16px">Vancouver loft budget · Example amounts are editable. Changes are saved in this browser only.</p><div class="grid">
 <section>
 <div class="row heading"><h2 class="head"><svg class="ic" aria-hidden="true"><use href="#ipeople"/></svg> Income</h2><div class="switch mini" role="group" aria-label="Income display"><button id="gross">Gross</button><button id="net">Net</button></div></div>
+<div class="fields mt nameFields">
+<label class="field">First person’s name<input type="text" id="nameA" placeholder="Person A" maxlength="32" autocomplete="off" spellcheck="false"></label>
+<label class="field">Second person’s name<input type="text" id="nameB" placeholder="Person B" maxlength="32" autocomplete="off" spellcheck="false"></label>
+</div>
 <div id="income" class="fields mt"></div>
 <p class="fine space" id="example"></p>
 <div class="person mt" id="payPair"></div><div class="incomeSummary"><div class="second"><div class="cap"><svg class="ic" aria-hidden="true"><use href="#ipeople"/></svg> <span id="payLabel">Household take-home</span></div><div class="big" id="combined"></div><div class="sub" id="altPay"></div><div class="switch mini basis" role="group" aria-label="Household pay"><button id="summaryG">Gross</button><button id="summaryN">Net</button></div></div></div>
@@ -462,7 +469,41 @@ dialog .tools{flex-wrap:wrap}
 </dialog>
 <div id="hoverValue" role="tooltip" hidden></div><script>
 'use strict';
-const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v,put=(id,v)=>$(id).innerHTML=v;
+const $=id=>document.getElementById(id);
+const cleanLabel=value=>value.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,32);
+const displayName=key=>cleanLabel(s['name'+key])||'Person '+key;
+const labelText=text=>String(text).replace(/\bPerson ([AB])\b/g,(_,key)=>displayName(key));
+const csvLabel=i=>{
+ const value=i===2?'Combined':displayName(keys[i]);
+ return '"'+(/^[=+@-]/.test(value)?"'":"")+value.replaceAll('"','""')+'"'
+};
+// Name substitutions use text nodes and fixed attributes only, never HTML.
+const labelTemplates=new WeakMap();
+function personalise(root){
+ const update=(node,attr=null)=>{
+  const source=attr?node.getAttribute(attr):node.nodeValue;
+  if(!source)return;
+  const template=labelTemplates.get(node)?.[attr]||source;
+  if(!/\bPerson [AB]\b/.test(template))return;
+  const saved=labelTemplates.get(node)||{};
+  saved[attr]=template;labelTemplates.set(node,saved);
+  const next=labelText(template);
+  if(next!==source){if(attr)node.setAttribute(attr,next);else node.nodeValue=next}
+ };
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode())update(walker.currentNode);
+ for(const el of root.querySelectorAll('[aria-label],[data-info],[title]')){
+  for(const attr of ['aria-label','data-info','title'])update(el,attr)
+ }
+}
+function refreshNames(){
+ for(const key of keys){
+  const input=$('name'+key);
+  if(document.activeElement!==input)input.value=s['name'+key]
+ }
+ for(const root of document.querySelectorAll('main,#footerBar'))personalise(root)
+}
+const set=(id,v)=>$(id).textContent=v,put=(id,v)=>$(id).innerHTML=v;
 const fmt=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0}),money=n=>fmt.format(Math.abs(n)<.5?0:n),signed=n=>(n>=.5?'+':'')+money(n),pct=n=>(n*100).toFixed(1)+'%';
 const people=['Person A','Person B'],keys=['A','B'],accounts=['fhsa','home','retire','emergency','general'],labels=['FHSA','Extra house savings','Retirement','Emergency fund','General savings'],colours=['#156750','#649f89','#5b80a9','#e8ac45','#967eaf'];
 const cases=['Low','Typical','High'],billKeys=['wifi','power','water'],billNames=['Wi-Fi','Electricity','Water'];
@@ -478,7 +519,7 @@ const extras15={version15:true,oldInsurance:0,oldPowerA:0,oldPowerB:0,oldWaterA:
  ...Object.fromEntries(spendingFields.map(([key])=>[key,0])),
  ...Object.fromEntries(keys.flatMap(k=>[['startHome'+k,0],['startRet'+k,0],['startGen'+k,0],['matchOn'+k,0],['matchRate'+k,100],['matchLimit'+k,4],['retRate'+k,0]]))};
 
-const options4={...heatDefaults,...extras15,carA:130,carB:140,planYear:2027,yearPlans:{},hisaA:2.5,hisaB:2.5,autoSplitA:1,autoSplitB:0,splitGenA:20,splitGenB:20,splitRetA:20,splitRetB:20,janOpening:true,drawA:0,drawB:0,drawAtA:1,drawAtB:1,custom27A:false,custom27B:false,custom28A:false,custom28B:false,customValueA:false,customValueB:false,plan27A:8000,plan27B:8000,plan28A:8000,plan28B:8000,marketA:0,marketB:8000,openedA:0,openedB:8000,carryA:0,carryB:0,startEFA:2000,startEFB:3000,whenHomeA:1,whenHomeB:1,beginHomeA:13,beginHomeB:13,whenA:1,whenB:1,beginA:13,beginB:13,simpleSavings:true,horizon:24,includeMove:true,loss:75,fahrenheit:false,powerPeriod:1,summary:true,cost:true,flow:true,burnView:true,util:true,saveView:true,target:false,timeline:true,who:0,
+const options4={nameA:"",nameB:"",...heatDefaults,...extras15,carA:130,carB:140,planYear:2027,yearPlans:{},hisaA:2.5,hisaB:2.5,autoSplitA:1,autoSplitB:0,splitGenA:20,splitGenB:20,splitRetA:20,splitRetB:20,janOpening:true,drawA:0,drawB:0,drawAtA:1,drawAtB:1,custom27A:false,custom27B:false,custom28A:false,custom28B:false,customValueA:false,customValueB:false,plan27A:8000,plan27B:8000,plan28A:8000,plan28B:8000,marketA:0,marketB:8000,openedA:0,openedB:8000,carryA:0,carryB:0,startEFA:2000,startEFB:3000,whenHomeA:1,whenHomeB:1,beginHomeA:13,beginHomeB:13,whenA:1,whenB:1,beginA:13,beginB:13,simpleSavings:true,horizon:24,includeMove:true,loss:75,fahrenheit:false,powerPeriod:1,summary:true,cost:true,flow:true,burnView:true,util:true,saveView:true,target:false,timeline:true,who:0,
  waterIncluded:false,tank:false,estimate:false,floor1:2.5,floor2:1.5,
  ovenW:1500,ovenH:7,stoveW:1000,stoveH:6,pcW:400,pcH:18,otherKwh:160,tankKwh:150,overlapA:.5,overlapB:.5};
 const caps={chartMask:127,matchOnA:1,matchOnB:1,matchRateA:500,matchRateB:500,matchLimitA:100,matchLimitB:100,retRateA:100,retRateB:100,planYear:2056,hisaA:100,hisaB:100,autoSplitA:1,autoSplitB:1,splitGenA:100,splitGenB:100,splitRetA:100,splitRetB:100,drawA:10000,drawB:10000,drawAtA:360,drawAtB:360,plan27A:16000,plan27B:16000,plan28A:16000,plan28B:16000,openedA:40000,openedB:40000,carryA:8000,carryB:8000,startEFA:10000,startEFB:10000,whenHomeA:4,whenHomeB:4,beginHomeA:360,beginHomeB:360,whenA:4,whenB:4,beginA:360,beginB:360,who:2,powerPeriod:2,loss:300,wake:1425,leave:1425,returnAt:1425,bed:1425,wakeEnd:1425,bedEnd:1425,preheat:120,bedLead:120,pcH:168,ovenH:168,stoveH:168,overlapA:36,overlapB:36};
@@ -646,7 +687,7 @@ function editCost(label,side){
   if(water)s.waterIncluded=$('waterEdit').checked;
   modal.close();sync()
  };
- modal.showModal();modal.scrollTop=0;formatInputs();if(!$('edit0').disabled)$('edit0').focus()
+ personalise(modal);modal.showModal();modal.scrollTop=0;formatInputs();if(!$('edit0').disabled)$('edit0').focus()
 }
 
 function plainField(k,label,hide=false){
@@ -882,7 +923,8 @@ function drawPlots(){
  const bothScale=rangeFor(plotData.slice(0,2)),house=rangeFor([plotData[2]]);
  for(let id=0;id<3;id++){
   const plot=$('plot'+id),width=Math.max(250,Math.floor(plot.clientWidth||495));
-  plot.innerHTML=plotSVG(id,id===2?house:bothScale,width)
+  plot.innerHTML=plotSVG(id,id===2?house:bothScale,width);
+  const svg=plot.querySelector('svg');svg.setAttribute('aria-label',labelText(chartPeople[id])+' cumulative amounts, January 2027 to '+monthName(plotData[id].length-1))
  }
  probe(atMonth)
 }
@@ -925,7 +967,7 @@ function renderProjection(x,m){
 }
 function saveCurve(){
  const csv=[['Month','Person',...series,'House deposits only','HISA interest included (pre-tax)','Employer match included','Retirement growth included'].join(',')];
- for(let k=1;k<plotData[0].length;k++)for(let i=0;i<3;i++)csv.push([monthName(k),chartPeople[i],...[...plotData[i][k],plotData[i][k][4]-plotInterest[i][0]-plotData[i][0][4]-plotInterest[i][k],plotInterest[i][k],...plotPension[i][k]].map(n=>n.toFixed(2))].join(','));
+ for(let k=1;k<plotData[0].length;k++)for(let i=0;i<3;i++)csv.push([monthName(k),csvLabel(i),...[...plotData[i][k],plotData[i][k][4]-plotInterest[i][0]-plotData[i][0][4]-plotInterest[i][k],plotInterest[i][k],...plotPension[i][k]].map(n=>n.toFixed(2))].join(','));
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv.join('\r\n')],{type:'text/csv;charset=utf-8'}));
  a.href=url;a.download='Household-Monthly-Savings.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
@@ -1209,6 +1251,7 @@ function clean(o){
  }
   // Preserve existing non-zero house deposits that started immediately.
   if(!('whenHomeA' in o))o={...o,whenHomeA:o.homeA>0?0:1,whenHomeB:o.homeB>0?0:1};
+  for(const key of ['nameA','nameB'])if(key in o&&(typeof o[key]!=='string'||o[key].length>32))throw Error('Invalid name');
   if(!o.version15){
    const old={...o};o={...o,...heatDefaults,loss:75,estimate:false};
    const pow=powerDefaults({...options4,...o});
@@ -1366,7 +1409,7 @@ function render(){
  const ratio=$('ratio'),shared=housing+(living?s.common*(1-cut/living):0),yourPercent=Math.round(shares[0]*10000)/100;
  const yours=yourPercent+'%',theirs=(Math.round((100-yourPercent)*100)/100)+'%';
  ratio.value=Math.round(yourPercent);ratio.style.setProperty('--pct',yours);
- ratio.setAttribute('aria-valuetext','Person A '+yours+', Person B '+theirs);
+ ratio.setAttribute('aria-valuetext',displayName('A')+' '+yours+', '+displayName('B')+' '+theirs);
  set('yourPct',yours);set('theirPct',theirs);
  set('yourCost',F(shared*shares[0])+per);set('theirCost',F(shared*shares[1])+per);
  set('share','Drag right to increase Person A’s share of housing and shared spending.'+(s.split==='net'&&!netTotal?' With no income, each pays half.':''));
@@ -1450,7 +1493,7 @@ function render(){
  $('goalTime').parentElement.title='Loft · '+money(s.goal)+' down payment · '+(b?monthName(b)+' · ':'')+(s.includeMove?'including move-in costs':'excluding move-in costs');
  set('bottomPeriod',s.planYear+' · planned balance');
  [...planLeft,sum(planLeft)].forEach((v,i)=>{let id=['leftA','leftB','leftAll'][i];set(id,F(v)+per);$(id).className=v<-.005?'bad':'good'});
- formatInputs();persist()
+ refreshNames();formatInputs();persist()
 }
 const dlg=$('presets');
 let folder=null;
@@ -1540,6 +1583,12 @@ function openPresets(save){
 }
 function init(){
  build();buildYears();bindChart();
+ for(const k of keys){
+  const input=$('name'+k);
+  input.oninput=()=>{s['name'+k]=cleanLabel(input.value);refreshNames();persist();
+    $('ratio').setAttribute('aria-valuetext',displayName('A')+' '+$('yourPct').textContent+', '+displayName('B')+' '+$('theirPct').textContent)};
+  input.onblur=()=>{input.value=s['name'+k]}
+ }
  for(const v of views){$(v+'N').onclick=()=>{s[v]=true;render()};$(v+'G').onclick=()=>{s[v]=false;render()}}
  for(let j=0;j<3;j++)$('who'+j).onclick=()=>{s.who=j;render()};
  for(const id of ['waterIncluded'])$(id).onchange=()=>{s[id]=$(id).checked;render()};
